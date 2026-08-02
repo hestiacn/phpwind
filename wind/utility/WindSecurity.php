@@ -3,6 +3,7 @@ Wind::import('WIND:utility.WindJson');
 
 /**
  * 字符、路径过滤等安全处理
+ * PHP 8.5: 支持 AES-256-CBC 加密 + DES 旧格式兼容
  *
  * @author Qiong Wu <papa0924@gmail.com>
  * @copyright ©2003-2103 phpwind.com
@@ -52,47 +53,178 @@ class WindSecurity {
 	}
 
 	/**
-	 * 字符串加密
+	 * AES-256-CBC 加密（新格式）
+	 * 格式: AES: + Base64(IV + 密文)
 	 * 
 	 * @param string $str 需要加密的字符串
-	 * @param string $key 密钥
-	 * @return string 加密后的结果
+	 * @param string $key 密钥 (建议32字节)
+	 * @param string $iv 初始向量 (可选，自动生成)
+	 * @return string 加密后的结果，带 AES: 前缀
 	 */
-	public static function encrypt($str, $key, $iv = '') {
-		if (!$key || !is_string($key)) throw new WindException(
-			'[utility.WindSecurity.encrypt] security key is required. ', WindException::ERROR_PARAMETER_TYPE_ERROR);
-		if (!$str || !is_string($str)) throw new WindException(
-			'[utility.WindSecurity.encrypt] security string is required.', WindException::ERROR_PARAMETER_TYPE_ERROR);
+	public static function encryptAES($str, $key, $iv = '') {
+		if (!$key || !is_string($key)) {
+			throw new WindException('[utility.WindSecurity.encryptAES] security key is required.');
+		}
+		if (!$str || !is_string($str)) {
+			throw new WindException('[utility.WindSecurity.encryptAES] security string is required.');
+		}
 		
-		$size = mcrypt_get_block_size(MCRYPT_DES, MCRYPT_MODE_CBC);
-		$iv = substr(md5($iv ? $iv : $key), -$size);
-		$pad = $size - (strlen($str) % $size);
-		$str .= str_repeat(chr($pad), $pad);
-		@$data = mcrypt_cbc(MCRYPT_DES, $key, $str, MCRYPT_ENCRYPT, $iv);
-		return base64_encode($data);
+		if (!extension_loaded('openssl')) {
+			throw new WindException('[utility.WindSecurity.encryptAES] extension \'openssl\' is not loaded.');
+		}
+		
+		// AES-256 使用 16 字节 IV
+		$iv = substr(md5($iv ? $iv : $key), -16);
+		
+		$data = openssl_encrypt(
+			$str,
+			'AES-256-CBC',
+			$key,
+			OPENSSL_RAW_DATA,
+			$iv
+		);
+		
+		if ($data === false) {
+			throw new WindException('[utility.WindSecurity.encryptAES] encryption failed: ' . openssl_error_string());
+		}
+		
+		// 格式: AES: + Base64(IV + 密文)
+		return 'AES:' . base64_encode($iv . $data);
 	}
 
 	/**
-	 * 解密字符串
+	 * AES-256-CBC 解密（新格式）
 	 * 
-	 * @param string $str 解密的字符串
+	 * @param string $str 带 AES: 前缀的加密字符串
 	 * @param string $key 密钥
-	 * @return string 解密后的结果
+	 * @return string 解密后的原文
+	 */
+	public static function decryptAES($str, $key) {
+		if (!$str || !is_string($str)) {
+			throw new WindException('[utility.WindSecurity.decryptAES] security string is required.');
+		}
+		
+		if (!extension_loaded('openssl')) {
+			throw new WindException('[utility.WindSecurity.decryptAES] extension \'openssl\' is not loaded.');
+		}
+		
+		// 移除前缀
+		if (strpos($str, 'AES:') === 0) {
+			$str = substr($str, 4);
+		}
+		
+		$data = base64_decode($str, true);
+		if ($data === false || strlen($data) < 16) {
+			throw new WindException('[utility.WindSecurity.decryptAES] invalid encrypted data.');
+		}
+		
+		// 提取 IV (前16字节) 和 密文
+		$iv = substr($data, 0, 16);
+		$ciphertext = substr($data, 16);
+		
+		$decrypted = openssl_decrypt(
+			$ciphertext,
+			'AES-256-CBC',
+			$key,
+			OPENSSL_RAW_DATA,
+			$iv
+		);
+		
+		if ($decrypted === false) {
+			throw new WindException('[utility.WindSecurity.decryptAES] decryption failed: ' . openssl_error_string());
+		}
+		
+		return $decrypted;
+	}
+
+	/**
+	 * DES 解密（兼容旧格式）
+	 * 用于迁移时解密旧数据
+	 * 
+	 * @param string $str Base64编码的DES加密数据
+	 * @param string $key 密钥
+	 * @return string|false 解密后的原文，失败返回false
+	 */
+	public static function decryptDES($str, $key) {
+		if (!$str || !is_string($str)) {
+			throw new WindException('[utility.WindSecurity.decryptDES] security string is required.');
+		}
+		
+		if (!extension_loaded('openssl')) {
+			throw new WindException('[utility.WindSecurity.decryptDES] extension \'openssl\' is not loaded.');
+		}
+		
+		$size = 8; // DES 块大小
+		$iv = substr(md5($key), -$size);
+		
+		$data = base64_decode($str, true);
+		if ($data === false) {
+			throw new WindException('[utility.WindSecurity.decryptDES] invalid base64 string.');
+		}
+		
+		$decrypted = openssl_decrypt(
+			$data,
+			'DES-CBC',
+			$key,
+			OPENSSL_RAW_DATA,
+			$iv
+		);
+		
+		if ($decrypted === false) {
+			throw new WindException('[utility.WindSecurity.decryptDES] decryption failed: ' . openssl_error_string());
+		}
+		
+		// 移除 PKCS#7 填充
+		$pad = ord($decrypted[strlen($decrypted) - 1]);
+		if ($pad > strlen($decrypted)) {
+			return false;
+		}
+		if (strspn($decrypted, chr($pad), strlen($decrypted) - $pad) != $pad) {
+			return false;
+		}
+		
+		return substr($decrypted, 0, -1 * $pad);
+	}
+
+	/**
+	 * 统一加密接口
+	 * 自动使用 AES-256-CBC
+	 * 
+	 * @param string $str 需要加密的字符串
+	 * @param string $key 密钥
+	 * @param string $iv 初始向量 (可选)
+	 * @return string 加密后的结果
+	 */
+	public static function encrypt($str, $key, $iv = '') {
+		return self::encryptAES($str, $key, $iv);
+	}
+
+	/**
+	 * 统一解密接口
+	 * 自动识别新旧格式
+	 * 
+	 * @param string $str 加密字符串 (自动识别 AES: 或 纯Base64)
+	 * @param string $key 密钥
+	 * @param string $iv 初始向量 (仅用于旧格式)
+	 * @return string 解密后的原文
 	 */
 	public static function decrypt($str, $key, $iv = '') {
-		if (!$str || !is_string($str)) throw new WindException(
-			'[utility.WindSecurity.decrypt] security string is required.', WindException::ERROR_PARAMETER_TYPE_ERROR);
-		if (!$key || !is_string($key)) throw new WindException(
-			'[utility.WindSecurity.decrypt] security key is required.', WindException::ERROR_PARAMETER_TYPE_ERROR);
+		// 检测是否为新格式 (AES: 前缀)
+		if (strpos($str, 'AES:') === 0) {
+			try {
+				return self::decryptAES($str, $key);
+			} catch (Exception $e) {
+				// 新格式解密失败，尝试旧格式
+			}
+		}
 		
-		$size = mcrypt_get_block_size(MCRYPT_DES, MCRYPT_MODE_CBC);
-		$iv = substr(md5($iv ? $iv : $key), -$size);
-		$str = base64_decode($str);
-		@$str = mcrypt_cbc(MCRYPT_DES, $key, $str, MCRYPT_DECRYPT, $iv);
-		$pad = ord($str{strlen($str) - 1});
-		if ($pad > strlen($str)) return false;
-		if (strspn($str, chr($pad), strlen($str) - $pad) != $pad) return false;
-		return substr($str, 0, -1 * $pad);
+		// 尝试旧格式 (纯 Base64)
+		$result = self::decryptDES($str, $key);
+		if ($result !== false) {
+			return $result;
+		}
+		
+		throw new WindException('[utility.WindSecurity.decrypt] decryption failed, unknown format or invalid data.');
 	}
 
 	/**
