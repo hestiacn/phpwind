@@ -1,7 +1,7 @@
 /*!
  * Cropper.js v1.6.2
  * https://fengyuanchen.github.io/cropperjs
- *
+ * https://cdnjs.cloudflare.com/ajax/libs/cropperjs/2.1.1/cropper.js
  * Copyright 2015-present Chen Fengyuan
  * Released under the MIT license
  *

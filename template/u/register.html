@@ -6,10 +6,8 @@
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <template source='TPL:common.head' suffix='html' />
 <link href="{@theme:css}/register.css?v={@NEXT_RELEASE}" rel="stylesheet" />
-</head>
-<body>
 <div class="wrap">
-<template source='TPL:common.header' suffix='html'/>
+<template source='TPL:common.header' suffix='html' />
 	<div class="main_wrap">
 		<div class="box_wrap register cc">
 			<h2 class="reg_head">欢迎注册成为 {@Wekit::C('site','info.name')} 会员</h2>
@@ -95,7 +93,24 @@
 						<!--#}#-->
 						
 						<!--#if ($verify) {#-->
-s
+						<dl class="cc dl_cd">
+							<dt><label for="J_reg_code">验证码：</label></dt>
+							<dd>
+								<span class="must_red">*</span>
+								<div class="cc mb5" style="height:30px;"><input id="J_reg_code" data-id="code" name="code" type="text" class="input length_4 fl"></div>
+								<div id="J_register_verify"></div>
+							</dd>
+							<dd class="dd_r"><div id="J_reg_tip_code"></div></dd>
+						</dl>
+						<!--#}#-->
+						<dl>
+							<dt>&nbsp;</dt>
+							<dd><button class="btn btn_big btn_submit mr20" type="submit">同意以下协议并注册</button></dd>
+						</dl>
+						<div class="agreements">
+						<div><a id="J_agreements_btn" href="" class="s4" title="点击显示本协议">《本站协议规章内容》</a></div>
+						<pre id="J_agreements_content" style="display:none;">{$config['protocol']|html}</pre></div>
+					</div>
 					</form>
 				</div>
 			</div>
