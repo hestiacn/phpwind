@@ -54,7 +54,7 @@ return array(
 	'hdf' => 'application/x-hdf', 
 	'hh' => 'text/plain', 
 	'hqx' => 'application/mac-binhex40', 
-	'htm' => 'text/html', 
+	'html' => 'text/html', 
 	'html' => 'text/html', 
 	'ice' => 'x-conference/x-cooltalk', 
 	'ief' => 'image/ief', 

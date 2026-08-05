@@ -1,5 +1,12 @@
 <?php
 define('WIND_SETUP', 'install');
+// =====================================================
+// 调试模式 - 显示所有错误
+// =====================================================
+error_reporting(E_ALL);
+ini_set('display_errors', 1);
+ini_set('display_startup_errors', 1);
+// =====================================================
 /**
  * 安装流程
  *
@@ -24,7 +31,7 @@ class IndexController extends WindController {
 		'pw_user_groups.sql',
 		'pw_common_config.sql',
 		'pw_design.sql',
-		'pw_acloud.sql',
+		'pw_search.sql',
 		'wind_data.sql',
 		'demo_data.sql');
 
@@ -74,6 +81,13 @@ class IndexController extends WindController {
 	 * @see WindAction::run()
 	 */
 	public function run() {
+		// ===== 测试数据库连接 =====
+		if ($this->getInput('a') == 'testdb') {
+			$this->testdbAction();
+			return;
+		}
+		// ===== 测试数据库连接结束 =====
+		
 		$wind_license = WindFile::read(Wind::getRealPath('ROOT:LICENSE', false));
 		$this->setOutput($wind_license, 'wind_license');
 	}
@@ -105,6 +119,7 @@ class IndexController extends WindController {
 	 * 数据库信息配置
 	 */
 	public function infoAction() {
+		$this->setOutput(NEXT_VERSION, 'wind_version');
 		WindFile::del($this->_getTableLogFile());
 		WindFile::del($this->_getTableSqlFile());
 		
@@ -115,43 +130,94 @@ class IndexController extends WindController {
 	}
 
 	/**
+	 * 测试数据库连接
+	 */
+	public function testdbAction() {
+		// 强制 JSON 输出
+		header('Content-Type: application/json; charset=utf-8');
+		
+		$dbhost = $this->getInput('dbhost', 'post') ?: $this->getInput('dbhost', 'get');
+		$dbuser = $this->getInput('dbuser', 'post') ?: $this->getInput('dbuser', 'get');
+		$dbpw = $this->getInput('dbpw', 'post') ?: $this->getInput('dbpw', 'get');
+		$dbname = $this->getInput('dbname', 'post') ?: $this->getInput('dbname', 'get');
+
+		// 修复：检查端口是否存在
+		$hostParts = explode(':', $dbhost);
+		$host = $hostParts[0];
+		$port = isset($hostParts[1]) ? intval($hostParts[1]) : 3306;
+
+		try {
+			$dsn = 'mysql:host=' . $host . ';port=' . $port . ';dbname=' . $dbname . ';charset=utf8';
+			$pdo = new PDO($dsn, $dbuser, $dbpw, [
+				PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
+				PDO::ATTR_TIMEOUT => 3
+			]);
+			
+			echo json_encode(['state' => 'success', 'message' => '数据库连接成功！数据库 "' . $dbname . '" 已存在']);
+		} catch (PDOException $e) {
+			echo json_encode(['state' => 'fail', 'message' => '连接失败：' . $e->getMessage()]);
+		}
+		exit;
+	}
+
+	/**
 	 * 创建数据库
 	 */
 	public function databaseAction() {
+		// 检测是否为 AJAX 请求
+		$isAjax = $this->getRequest()->getIsAjaxRequest();
+		
+		if ($isAjax) {
+			header('Content-Type: application/json; charset=utf-8');
+		}
+		
 		$keys = array(
-			'dbhost',
-			'dbuser',
-			'dbname',
-			'dbprefix',
-			'manager',
-			'manager_pwd',
-			'manager_ckpwd',
-			'manager_email',
-			'dbpw',
-			'engine');
+			'dbhost', 'dbuser', 'dbname', 'dbprefix', 'manager',
+			'manager_pwd', 'manager_ckpwd', 'manager_email', 'dbpw', 'engine'
+		);
 		$input = $this->getInput($keys, 'post');
 		$force = $this->getInput('force');
 		$input = array_combine($keys, $input);
+		
+		// 验证函数
+		$error = null;
 		foreach ($input as $k => $v) {
-			if (!in_array($k, array('dbpw', 'engine')) && empty($v)) $this->showError("INSTALL:input_empty_$k");
+			if (!in_array($k, array('dbpw', 'engine')) && empty($v)) {
+				$error = "INSTALL:input_empty_$k";
+				break;
+			}
 		}
-		if ($input['manager_pwd'] !== $input['manager_ckpwd']) {
-			$this->showError('INSTALL:manager_pwd.eque.ckpwd');
+		if (!$error && $input['manager_pwd'] !== $input['manager_ckpwd']) {
+			$error = 'INSTALL:manager_pwd.eque.ckpwd';
 		}
-		if (!preg_match('/^[\x7f-\xff\dA-Za-z\.\_]+$/', $input['manager'])) {
-			$this->showError('INSTALL:founder.name.error');
+		if (!$error && !preg_match('/^[\x7f-\xff\dA-Za-z\.\_]+$/', $input['manager'])) {
+			$error = 'INSTALL:founder.name.error';
 		}
-		$usernameLen = Pw::strlen($input['manager']);
-		$passwordLen = Pw::strlen($input['manager_pwd']);
-		if ($usernameLen < 1 || $usernameLen > 15 || $passwordLen < 1 || $passwordLen > 25) {
-			$this->showError('INSTALL:founder.init.fail');
+		if (!$error) {
+			$usernameLen = Pw::strlen($input['manager']);
+			$passwordLen = Pw::strlen($input['manager_pwd']);
+			if ($usernameLen < 1 || $usernameLen > 15 || $passwordLen < 1 || $passwordLen > 25) {
+				$error = 'INSTALL:founder.init.fail';
+			}
 		}
-		if (false === WindValidator::isEmail($input['manager_email'])) {
-			$this->showError('INSTALL:founder.init.email.error');
+		if (!$error && false === WindValidator::isEmail($input['manager_email'])) {
+			$error = 'INSTALL:founder.init.email.error';
 		}
-				
-		list($input['dbhost'], $input['dbport']) = explode(':', $input['dbhost']);
-		$input['dbport'] = !empty($input['dbport']) ? intval($input['dbport']) : 3306;
+		
+		if ($error) {
+			if ($isAjax) {
+				echo json_encode(['state' => 'fail', 'message' => $error]);
+				exit;
+			} else {
+				$this->showError($error);
+			}
+		}
+		
+		// 修复：处理 host 可能没有端口的情况
+		$hostParts = explode(':', $input['dbhost']);
+		$input['dbhost'] = $hostParts[0];
+		$input['dbport'] = isset($hostParts[1]) ? intval($hostParts[1]) : 3306;
+		
 		if (!empty($input['engine'])) {
 			$input['engine'] = strtoupper($input['engine']);
 			!in_array($input['engine'], array('MyISAM', 'InnoDB')) && $input['engine'] = 'MyISAM';
@@ -168,6 +234,7 @@ class IndexController extends WindController {
 		try {
 			$pdo = new WindConnection($dsn, $input['dbuser'], $input['dbpw'], $charset);
 			$result = $pdo->query("SHOW DATABASES")->fetchAll();
+			$dbnameExist = false;
 			foreach ($result as $v) {
 				if ($v['Database'] == $input['dbname']) {
 					$dbnameExist = true;
@@ -179,25 +246,51 @@ class IndexController extends WindController {
 				empty($result) && $dbnameExist = false;
 			}
 		} catch (PDOException $e) {
-			$error = $e->getMessage();
-			$this->showError($error, false);
+			if ($isAjax) {
+				echo json_encode(['state' => 'fail', 'message' => $e->getMessage()]);
+				exit;
+			} else {
+				$this->showError($e->getMessage(), false);
+			}
 		}
-		if ($dbnameExist && !$force) $this->showError('INSTALL:have_install', true, 'index/database', true);
+		if ($dbnameExist && !$force) {
+			if ($isAjax) {
+				echo json_encode(['state' => 'fail', 'message' => 'INSTALL:have_install', 'force' => true]);
+				exit;
+			} else {
+				$this->showError('INSTALL:have_install', true, 'index/database', true);
+			}
+		}
 		if (!$dbnameExist) {
 			try {
 				$pdo = new WindConnection($dsn, $input['dbuser'], $input['dbpw'], $charset);
 				$pdo->query("CREATE DATABASE IF NOT EXISTS `{$input['dbname']}` DEFAULT CHARACTER SET $charset");
 			} catch (PDOException $e) {
-				$error = $e->getMessage();
-				$this->showError($error, false);
+				if ($isAjax) {
+					echo json_encode(['state' => 'fail', 'message' => $e->getMessage()]);
+					exit;
+				} else {
+					$this->showError($e->getMessage(), false);
+				}
 			}
 		}
 		$pdo->close();
+		
 		if (!$this->_checkWriteAble($this->_getDatabaseFile())) {
-			$this->showError('INSTALL:error_777_database');
+			if ($isAjax) {
+				echo json_encode(['state' => 'fail', 'message' => 'INSTALL:error_777_database']);
+				exit;
+			} else {
+				$this->showError('INSTALL:error_777_database');
+			}
 		}
 		if (!$this->_checkWriteAble($this->_getFounderFile())) {
-			$this->showError('INSTALL:error_777_founder');
+			if ($isAjax) {
+				echo json_encode(['state' => 'fail', 'message' => 'INSTALL:error_777_founder']);
+				exit;
+			} else {
+				$this->showError('INSTALL:error_777_founder');
+			}
 		}
 		
 		$database = array(
@@ -210,7 +303,9 @@ class IndexController extends WindController {
 			'founder' => array(
 				'manager' => $input['manager'],
 				'manager_pwd' => $input['manager_pwd'],
-				'manager_email' => $input['manager_email']));
+				'manager_email' => $input['manager_email']
+			)
+		);
 		WindFile::savePhpData($this->_getTempFile(), $database);
 		
 		$arrSQL = array();
@@ -218,13 +313,21 @@ class IndexController extends WindController {
 			$file = Wind::getRealPath("APPS:install.lang.$file", true);
 			if (!WindFile::isFile($file)) continue;
 			$content = WindFile::read($file);
-			if (!empty($content)) $arrSQL = array_merge_recursive($arrSQL,
-				$this->_sqlParser($content, $charset, $input['dbprefix'], $input['engine']));
+			if (!empty($content)) {
+				$arrSQL = array_merge_recursive($arrSQL,
+					$this->_sqlParser($content, $charset, $input['dbprefix'], $input['engine'])
+				);
+			}
 		}
 		WindFile::savePhpData($this->_getTableSqlFile(), $arrSQL['SQL']);
 		WindFile::write($this->_getTableLogFile(), implode('<wind>', $arrSQL['LOG']['CREATE']));
 		
-		$this->showMessage('success', false, 'index/table');
+		if ($isAjax) {
+			echo json_encode(['state' => 'success', 'message' => '数据创建成功！', 'referer' => WindUrlHelper::createUrl('index/table')]);
+			exit;
+		} else {
+			$this->showMessage('success', false, 'index/table');
+		}
 	}
 
 	/**
@@ -232,30 +335,33 @@ class IndexController extends WindController {
 	 */
 	public function tableAction() {
 		@set_time_limit(300);
-        
-        $db = $this->_checkDatabase();
 		
-        try {
+		$db = $this->_checkDatabase();
+		
+		try {
 			$pdo = new WindConnection($db['dsn'], $db['user'], $db['pwd'], $db['charset']);
 			$pdo->setConfig($db);
 		} catch (PDOException $e) {
 			$this->showError($e->getMessage(), false);
 		}
 		
-        $tableSql = include $this->_getTableSqlFile();
+		$tableSql = include $this->_getTableSqlFile();
 
 		try {
 			foreach ($tableSql['DROP'] as $sql) {
 				$pdo->query($sql);
 			}
-            foreach ($tableSql['CREATE'] as $sql) {
+			foreach ($tableSql['CREATE'] as $sql) {
 				$pdo->query($sql);
-            }
+			}
 		} catch (PDOException $e) {
 			$this->showError($e->getMessage(), false);
 		}
 		$pdo->close();
 		$log = WindFile::read($this->_getTableLogFile());
+		if (empty($log)) {
+			$log = '数据表创建完成';
+		}
 		$this->setOutput($log, 'log');
 	}
 
@@ -284,7 +390,7 @@ class IndexController extends WindController {
 		}
 		$pdo->close();
 
-		//数据库配置
+		// 数据库配置
 		$database = array(
 			'dsn' => $db['dsn'],
 			'user' => $db['user'],
@@ -294,7 +400,7 @@ class IndexController extends WindController {
 			'engine' => $db['engine']);
 		WindFile::savePhpData($this->_getDatabaseFile(), $database);
 		
-		//写入windid配置信息
+		// 写入 windid 配置信息
 		$this->_writeWindid();
 		
 		$this->forwardRedirect(WindUrlHelper::createUrl('index/finish'));
@@ -304,6 +410,8 @@ class IndexController extends WindController {
 	 * 安装完成
 	 */
 	public function finishAction() {
+		$this->setOutput(NEXT_VERSION, 'wind_version');
+		$this->setOutput('', 'wind_from');
 		//Wekit::createapp('phpwind');
 		Wekit::C()->reload('windid');
 		WindidApi::api('user');
@@ -536,7 +644,7 @@ class IndexController extends WindController {
 	private function _getLowestEnvironment() {
 		return array(
 			'os' => '不限制',
-			'version' => '5.3.0',
+			'version' => '8.3.0',
 			'mysql' => '4.2',
 			'pdo_mysql' => '必须',
 			'upload' => '不限制',
@@ -592,7 +700,6 @@ class IndexController extends WindController {
 		}
 		return $writable;
 	}
-
 	/**
 	 * 检查目录可写
 	 *
@@ -604,22 +711,20 @@ class IndexController extends WindController {
 		$isDir = in_array(substr($pathfile, -1), array('/', '\\')) ? true : false;
 		if ($isDir) {
 			if (is_dir($pathfile)) {
-				mt_srand((double) microtime() * 1000000);
-				$pathfile = $pathfile . 'pw_' . uniqid(mt_rand()) . '.tmp';
+				$pathfile = $pathfile . 'pw_' . uniqid('', true) . '.tmp';
 			} elseif (@mkdir($pathfile)) {
 				return self::_checkWriteAble($pathfile);
 			} else {
 				return false;
 			}
 		}
-		@chmod($pathfile, 0777);
+		@chmod($pathfile, 0644);
 		$fp = @fopen($pathfile, 'ab');
 		if ($fp === false) return false;
 		fclose($fp);
 		$isDir && @unlink($pathfile);
 		return true;
 	}
-
 	/**
 	 * 创建创始人
 	 *
@@ -703,9 +808,9 @@ class IndexController extends WindController {
 		Wekit::load('user.PwUserBelong')->update($uid, array(3 => 0));
 		
 		//特殊操作  gao.wanggao
-        $this->_defaultAvatar($uid);
-        $this->_defaultAvatar(0);
-        //特殊操作  
+		$this->_defaultAvatar($uid);
+		$this->_defaultAvatar(0);
+		//特殊操作  
 		//Wekit::load('user.srv.PwUserService')->restoreDefualtAvatar($uid);//用户的默认头像需要设置
 		//Wekit::load('user.srv.PwUserService')->restoreDefualtAvatar(0);//游客的默认头像需要设置
 		
@@ -786,7 +891,7 @@ class IndexController extends WindController {
 		/*if (!$this->_checkWriteAble($this->_getWindidFile())) {
 			$this->showError('INSTALL:error_777_windid');
 		}*/
-		
+
 		$database = include $this->_getTempFile();
 		if (!$database['founder']) {
 			$this->showError('INSTALL:database_config_error');

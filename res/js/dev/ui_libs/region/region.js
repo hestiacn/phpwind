@@ -121,7 +121,7 @@
 					region_pop.css('zIndex', zindex);
 				}
 
-				if ($.browser.msie && $.browser.version < 7) {
+				if ((window.ActiveXObject || "ActiveXObject" in window) && $.browser.version < 7) {
 					Wind.use('bgiframe',function() {
 						region_pop.bgiframe();
 					});

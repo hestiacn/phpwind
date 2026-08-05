@@ -35,23 +35,13 @@
 				<input class="J_vote_img" data-preview="#J__ACTION_preview_IMGINDEX" name="_ACTION_optionpic__IMGINDEX" type="file" title="可插入图片">\
 			</div>\
 			<a class="icon_del J_post_vote_del" href="#">删除</a>\
-			<div class="c"></div>_IMGWRAP\
-		</li>',
-		img_not_ie = '<div class="vote_preview" style="display:none;">\
+			<div class="c"></div>\
+			<div class="vote_preview" style="display:none;">\
 				<a href="" class="icon_del J_vicon_loc_del">删除</a>\
 				<img id="J__ACTION_preview_IMGINDEX" class="J_vote_preview_img" style="display:none;" width="120" height="120" />\
-			</div>',
-		img_ie = '<div class="vote_preview_ie J_ie_imgfile" style="display:none;"><span class="fl J_name"></span><a href="" class="icon_del J_vicon_loc_del">删除</a></div></span>';
+			</div>\
+		</li>';
 
-	//ie6 hover
-	if($.browser.msie && $.browser.version < 7) {
-		post_vote_list.children('li').hover(function(e){
-			$(this).addClass('hover');
-		}, function(e){
-			$(this).removeClass('hover');
-		});
-	}
-	
 	//增加投票项
 	var vote_i = -1;
 	post_vote_add.on('click', function(e){
@@ -61,12 +51,6 @@
 			last_id = parseInt(li.prev().data('id')),
 			input_index = '';
 		vote_i++;
-
-		if($.browser.msie) {
-			vote_item_html = vote_item_html.replace('_IMGWRAP', img_ie);
-		}else{
-			vote_item_html = vote_item_html.replace('_IMGWRAP', img_not_ie);
-		}
 
 		if($this.data('role') !== 'add') {
 			//编辑
@@ -194,58 +178,32 @@
 	post_vote_list.on('change', 'input.J_vote_img', function(){
 		//选择图片
 		var $this = $(this);
-		if(!$.browser.msie) {
-			change = true;
-			$this.attr('title', '重新选择图片');
-			
-			var total_size = 0;
-				$.each($('input.J_vote_img'), function(i, o){
-					if(o.value) {
-						total_size += o.files[0].size;
-					}
-				});
-				
-				var preview = $( $this.data('preview') );
-				if(total_size/1024 > max_size) {
-					Wind.Util.resultTip({
-						error : true,
-						msg : '图片总体大小超出限制，超出'+ parseInt(total_size/1024 - max_size) +'KB'
-					});
-					this.value = '';
-					preview.css('visibility', 'hidden');
-					$this.attr('title', '可插入图片');
-				}else{
-					preview.fadeIn().parent().show();
-					var saved_del = preview.siblings('a.J_vicon_saved_del');
-					if(saved_del.length) {
-						saved_del.removeClass('J_vicon_saved_del').addClass('J_vicon_loc_del');
-					}
-				};
+		change = true;
+		$this.attr('title', '重新选择图片');
 		
+		var total_size = 0;
+		$.each($('input.J_vote_img'), function(i, o){
+			if(o.value) {
+				total_size += o.files[0].size;
+			}
+		});
+		
+		var preview = $( $this.data('preview') );
+		if(total_size/1024 > max_size) {
+			Wind.Util.resultTip({
+				error : true,
+				msg : '图片总体大小超出限制，超出'+ parseInt(total_size/1024 - max_size) +'KB'
+			});
+			this.value = '';
+			preview.css('visibility', 'hidden');
+			$this.attr('title', '可插入图片');
 		}else{
-			//ie 文件名显示
-			var IMG_TYPE_PATTERN = /^png|gif|jpg|jpeg|bmp/i;
-			var li = $(this).parents('li'),
-				ie_imgfile = li.find('.J_ie_imgfile'),
-				val = this.value,
-				lastindex = val.lastIndexOf('\\'),
-				filename = val.substring(lastindex+1, val.length),		//过滤路径 留下文件名
-				type_arr = filename.split('.'),
-				type = type_arr[type_arr.length-1];
-
-			if(!IMG_TYPE_PATTERN.test(type)) {
-				alert('您上传的不是图片格式的文件！');
-				this.value = '' ;
-				return false;
+			preview.fadeIn().parent().show();
+			var saved_del = preview.siblings('a.J_vicon_saved_del');
+			if(saved_del.length) {
+				saved_del.removeClass('J_vicon_saved_del').addClass('J_vicon_loc_del');
 			}
-			if(ie_imgfile.length) {
-				//替换
-				ie_imgfile.show().children('.J_name').text(filename);
-			}else{
-				//写入
-				li.append('<div class="vote_preview_ie J_ie_imgfile"><span class="fl J_name">'+ filename +'</span><a href="" class="icon_del J_vicon_loc_del">删除</a></div></span>').find('.vote_preview').remove();
-			}
-		}
+		};
 	});
 
 

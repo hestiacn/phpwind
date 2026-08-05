@@ -4,7 +4,7 @@ return array(
 	'dsn' => 'mysql:host=localhost;dbname=nextwind10;port=3306',
 	'user' => 'root',
 	'pwd' => '',
-	'charset' => 'utf8',
+	'charset' => 'utf8mb4',
 	'tableprefix' => 'pw_windid_',
 	'engine' => 'MyISAM',
 );

@@ -81,7 +81,7 @@ class PwFileCache extends AbstractWindCache {
 	/* (non-PHPdoc)
 	 * @see AbstractWindCache::buildData()
 	 */
-	protected function buildData($value, $expires = 0, IWindCacheDependency $dependency = null) {
+	protected function buildData($value, $expires = 0, ?IWindCacheDependency $dependency = null) {
 		$data = array(
 			self::DATA => $value,
 			self::EXPIRE => $expires ? $expires + time() : 0,

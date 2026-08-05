@@ -1,0 +1,287 @@
+<?php include(PUBLIC_PATH . "template/install/header.html"); ?>
+<section class="section">
+	<div class="step">
+		<ul>
+			<li class="on"><em>1</em>检测环境</li>
+			<li class="current"><em>2</em>创建数据</li>
+			<li><em>3</em>完成安装</li>
+		</ul>
+	</div>
+	<form id="J_install_form" action="<?php echo WindUrlHelper::createUrl('index/database');?>" method="post">
+	<input type="hidden" name="force" value="0" />
+	<div class="server">
+		<table width="100%">
+			<tr>
+				<td class="td1" width="100">数据库信息</td>
+				<td class="td1" width="200">&nbsp;</td>
+				<td class="td1">&nbsp;</td>
+			</tr>
+			<tr>
+				<td class="tar">数据库服务器：</td>
+				<td><input type="text" name="dbhost" id="J_dbhost" value="localhost" class="input"></td>
+				<td><div id="J_install_tip_dbhost"><span class="gray">数据库服务器地址，一般为localhost</span></div></td>
+			</tr>
+
+			<tr>
+				<td class="tar">数据库用户名：</td>
+				<td><input type="text" name="dbuser" id="J_dbuser" value="root" class="input"></td>
+				<td><div id="J_install_tip_dbuser"></div></td>
+			</tr>
+			<tr>
+				<td class="tar">数据库密码：</td>
+				<td style="white-space:nowrap;">
+					<input type="password" name="dbpw" id="J_dbpw" value="" class="input" autocomplete="off" style="display:inline-block;">
+					<button type="button" class="toggle-pwd" data-target="J_dbpw" style="background:none;border:none;cursor:pointer;font-size:18px;padding:0;display:inline-block;">👁️</button>
+				</td>
+				<td><div id="J_install_tip_dbpw"></div></td>
+			</tr>
+			<tr>
+				<td class="tar">数据库名：</td>
+				<td><input type="text" name="dbname" id="J_dbname" value="" class="input"></td>
+				<td><div id="J_install_tip_dbname"></div></td>
+			</tr>
+			<tr>
+				<td class="tar">数据库表前缀：</td>
+				<td><input type="text" name="dbprefix" value="pw_" class="input"></td>
+				<td><div id="J_install_tip_dbprefix"><span class="gray">建议使用默认，同一数据库安装多个phpwind时需修改</span></div></td>
+			</tr>
+			<tr>
+				<td></td>
+				<td colspan="2">
+					<button type="button" id="J_test_db_btn" class="btn" style="background:#6c8cd6;color:#fff;padding:8px 20px;white-space:nowrap;display:inline-block;width:auto;height:auto;font-size:16px;cursor:pointer;transition:background 0.3s;border:none;border-radius:4px;" onmouseover="this.style.background='#4a6cb0'" onmouseout="this.style.background='#6c8cd6'">测试数据库连接</button>
+					<span id="J_test_db_result" style="margin-left:15px;"></span>
+				</td>
+			</tr>
+		</table>
+		<table width="100%">
+			<tr>
+				<td class="td1" width="100">创始人信息</td>
+				<td class="td1" width="200">&nbsp;</td>
+				<td class="td1">&nbsp;</td>
+			</tr>
+			<tr>
+				<td class="tar">管理员帐号：</td>
+				<td><input type="text" name="manager" value="admin" class="input"></td>
+				<td><div id="J_install_tip_manager"></div></td>
+			</tr>
+			<tr>
+				<td class="tar">密码：</td>
+				<td style="white-space:nowrap;">
+					<input type="password" name="manager_pwd" id="J_manager_pwd" class="input" autocomplete="off" style="display:inline-block;">
+					<button type="button" class="toggle-pwd" data-target="J_manager_pwd" style="background:none;border:none;cursor:pointer;font-size:18px;padding:0;display:inline-block;">👁️</button>
+				</td>
+				<td><div id="J_install_tip_manager_pwd"></div></td>
+			</tr>
+			<tr>
+				<td class="tar">重复密码：</td>
+				<td style="white-space:nowrap;">
+					<input type="password" name="manager_ckpwd" id="J_manager_ckpwd" class="input" autocomplete="off" style="display:inline-block;">
+					<button type="button" class="toggle-pwd" data-target="J_manager_ckpwd" style="background:none;border:none;cursor:pointer;font-size:18px;padding:0;display:inline-block;">👁️</button>
+				</td>
+				<td><div id="J_install_tip_manager_ckpwd"></div></td>
+			</tr>
+			<tr>
+				<td class="tar">Email：</td>
+				<td><input type="text" name="manager_email" class="input" value="admin@phpwind.com"></td>
+				<td><div id="J_install_tip_manager_email"></div></td>
+			</tr>
+		</table>
+		<div id="J_response_tips" style="display:none;"></div>
+	</div>
+	<div class="bottom tac">
+		<a href="<?php echo WindUrlHelper::createUrl('index/check');?>" class="btn">上一步</a><button type="submit" class="btn btn_submit J_install_btn">创建数据</button>
+	</div>
+</form>
+</section>
+<div  style="width:0;height:0;overflow:hidden;">
+	<img src="<?php echo Wind::getApp()->getResponse()->getData('G','url','images');?>/install/pop_loading.gif">
+</div>
+<script src="<?php echo Wind::getApp()->getResponse()->getData('G','url','js');?>/jquery.js?v=<?php echo $wind_version;?>"></script>
+<script src="<?php echo Wind::getApp()->getResponse()->getData('G','url','js');?>/util_libs/validate.js?v=<?php echo $wind_version;?>"></script>
+<script src="<?php echo Wind::getApp()->getResponse()->getData('G','url','js');?>/util_libs/ajaxForm.js?v=<?php echo $wind_version;?>"></script>
+<script>
+$(function(){
+
+	// 密码显示/隐藏切换
+	$(document).on('click', '.toggle-pwd', function(e) {
+		e.stopPropagation();
+		e.preventDefault();
+		
+		var targetId = $(this).data('target');
+		var $input = $('#' + targetId);
+		var isPassword = $input.attr('type') === 'password';
+		var oldValue = $input.val();
+		var oldName = $input.attr('name');
+		var oldClass = $input.attr('class');
+
+		var $newInput = $('<input>', {
+			type: isPassword ? 'text' : 'password',
+			name: oldName,
+			id: targetId,
+			value: oldValue,
+			class: oldClass || 'input',
+			autocomplete: 'off'
+		});
+
+		$input.replaceWith($newInput);
+		$(this).text(isPassword ? '🙈' : '👁️');
+	});
+
+	// 测试数据库连接
+	$('#J_test_db_btn').on('click', function() {
+		var $btn = $(this);
+		var $result = $('#J_test_db_result');
+		
+		var dbhost = $('#J_dbhost').val();
+		var dbuser = $('#J_dbuser').val();
+		var dbpw = $('#J_dbpw').val();
+		var dbname = $('#J_dbname').val();
+		
+		if (!dbhost || !dbuser || !dbname) {
+			$result.html('<span style="color:red;">请填写完整的数据库信息</span>');
+			return;
+		}
+		
+		$btn.prop('disabled', true).text('检测中...');
+		$result.html('<span style="color:#666;">正在连接数据库...</span>');
+		
+		$.ajax({
+			url: '/install.php?a=testdb',
+			type: 'POST',
+			data: {
+				dbhost: dbhost,
+				dbuser: dbuser,
+				dbpw: dbpw,
+				dbname: dbname
+			},
+			dataType: 'json',
+			success: function(data) {
+				if (data.state == 'success') {
+					$result.html('<span style="color:green;">✅ ' + data.message + '</span>');
+				} else {
+					$result.html('<span style="color:red;">❌ ' + data.message + '</span>');
+				}
+			},
+			error: function(xhr, status, error) {
+				$result.html('<span style="color:red;">❌ 请求失败：' + error + '</span>');
+			},
+			complete: function() {
+				$btn.prop('disabled', false).text('测试数据库连接');
+			}
+		});
+	});
+
+	// 聚焦时默认提示
+	var focus_tips = {
+		dbhost: '数据库服务器地址，一般为localhost',
+		dbuser: '',
+		dbpw: '',
+		dbname: '',
+		dbprefix: '建议使用默认，同一数据库安装多个phpwind时需修改',
+		manager: '创始人帐号，拥有站点后台所有管理权限',
+		manager_pwd: '',
+		manager_ckpwd: '',
+		manager_email: ''
+	};
+
+	var install_form = $("#J_install_form");
+	var response_tips = $('#J_response_tips');
+
+	install_form.validate({
+		errorPlacement: function(error, element) {
+			$('#J_install_tip_' + element[0].name).html(error);
+		},
+		errorElement: 'span',
+		errorClass: 'tips_error',
+		validClass: 'tips_error',
+		onkeyup: false,
+		focusInvalid: false,
+		rules: {
+			dbhost: { required: true },
+			dbuser: { required: true },
+			dbpw: { required: false },
+			dbname: { required: true },
+			dbprefix: { required: true },
+			manager: { required: true },
+			manager_pwd: { required: true },
+			manager_ckpwd: { required: true, equalTo: '#J_manager_pwd' },
+			manager_email: { required: true, email: true }
+		},
+		highlight: false,
+		unhighlight: function(element) {
+			var tip_elem = $('#J_install_tip_' + element.name);
+			tip_elem.html('<span class="tips_error"><span>');
+		},
+		onfocusin: function(element) {
+			var name = element.name;
+			$('#J_install_tip_' + name).html('<span data-text="text">' + focus_tips[name] + '</span>');
+			$(element).parents('tr').addClass('current');
+		},
+		onfocusout: function(element) {
+			var _this = this;
+			$(element).parents('tr').removeClass('current');
+			if (element.name === 'email') {
+				setTimeout(function() {
+					_this.element(element);
+				}, 150);
+			} else {
+				_this.element(element);
+			}
+		},
+		messages: {
+			dbhost: { required: '数据库服务器地址不能为空' },
+			dbuser: { required: '数据库用户名不能为空' },
+			dbpw: { required: '数据库密码不能为空' },
+			dbname: { required: '数据库名不能为空' },
+			dbprefix: { required: '数据库表前缀不能为空' },
+			manager: { required: '管理员帐号不能为空' },
+			manager_pwd: { required: '密码不能为空' },
+			manager_ckpwd: { required: '重复密码不能为空', equalTo: '两次输入的密码不一致。请重新输入' },
+			manager_email: { required: 'Email不能为空', email: '请输入正确的电子邮箱地址' }
+		},
+		submitHandler: function(form) {
+			installSubmit();
+		}
+	});
+
+	var _data = {};
+
+	function installSubmit(){
+		var serialize = install_form.serializeArray();
+		_data = {};
+		$.each(serialize, function(i, o){
+			_data[o.name] = o.value;
+		});
+
+		$.ajax({
+			url: install_form.attr('action'),
+			type: 'POST',
+			data: _data,
+			dataType: 'json',
+			success: function(data) {
+				if(data.state == 'success') {
+					response_tips.html('<div class="loading"><span>提交中...</span></div>').show();
+					if(data.referer) {
+						window.location.href = decodeURIComponent(data.referer);
+					}
+				} else if(data.state == 'fail'){
+					if(data.force == true) {
+						if(confirm(data.message + '，是否强制安装？')) {
+							$('input[name=force]').val('1');
+							installSubmit();
+						}
+					} else {
+						response_tips.html('<span class="tips_error">' + data.message + '</span>').show();
+					}
+				}
+			},
+			error: function(xhr) {
+				// 显示服务器返回的原始内容
+				response_tips.html('<span class="tips_error">请求失败：' + xhr.status + ' - ' + xhr.responseText + '</span>').show();
+			}
+		});
+	}
+
+});
+</script>
+<?php include(PUBLIC_PATH . "template/install/footer.html"); ?>

@@ -75,7 +75,7 @@
 		function dayInit(day_num){
 			var _day = parseInt(day.val());
 			
-			if(!$.browser.msie) {
+			if(!(window.ActiveXObject || "ActiveXObject" in window)) {
 				//非ie 隐藏多出的天数
 				day.children().show().filter('option:gt('+ (day_num-1) +')').hide();
 			}else{

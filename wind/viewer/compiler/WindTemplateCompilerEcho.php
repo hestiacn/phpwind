@@ -27,6 +27,11 @@ class WindTemplateCompilerEcho extends AbstractWindTemplateCompiler {
 		if (empty($matchs[2])) return $content;
 		$_type = isset($matchs[4]) ? $matchs[4] : '';
 		$_output = $matchs[2];
+		if (strpos($_output, 'url:') === 0) {
+			$urlPath = substr($_output, 4);
+			$_output = 'WindUrlHelper::createUrl(\'' . $urlPath . '\')';
+		}
+		
 		preg_match('/^([\w_]+):([\w\s\._]+)$/i', $_output, $matchs);
 		if ($matchs) {
 			$_args = explode('.', $matchs[2] . '.');
@@ -52,8 +57,8 @@ class WindTemplateCompilerEcho extends AbstractWindTemplateCompiler {
 				break;
 			case 'url':
 			default:
-				$charset == 'GBK' && $charset = 'ISO-8859-1';
-				$content = '<?php echo htmlspecialchars(' . $_output . ', ENT_QUOTES, \'' . $charset . '\');?>';
+				$content = '<?php echo ' . $_output . ';?>';
+				break;
 		}
 		return $content;
 	}

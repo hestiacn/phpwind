@@ -152,7 +152,8 @@ class PwUserValidator {
 	 */
 	public static function checkPwdComplex($password, $username) {
 		$register = WindidApi::C('reg');
-		if (!($pwdConfig = $register['security.password'])) return true;
+		$pwdConfig = $register['security.password'] ?? null;
+		if (!$pwdConfig) return true;
 		$config = array_sum($pwdConfig);
 		if (in_array(9, $pwdConfig)) {
 			$config = $config - 9;

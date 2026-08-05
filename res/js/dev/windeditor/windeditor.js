@@ -18,7 +18,7 @@
 	var deviceAgent = navigator.userAgent.toLowerCase(),
 		isMobile = deviceAgent.indexOf('mobile') >= 0,
 		browser = $.browser,
-		ie = browser.msie,
+		ie = (window.ActiveXObject || "ActiveXObject" in window),
 		ie6 = ie && browser.version < 7,
 		mozilla = browser.mozilla,
 		webkit = browser.webkit || browser.chrome,

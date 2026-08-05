@@ -211,7 +211,7 @@
 				if(ime_mode){
 					var range = _self.getRange();
 					//获取光标父节点的最后一个节点
-					if(!$.browser.msie){
+					if(!(window.ActiveXObject || "ActiveXObject" in window)){
 						var node=range.startContainer;
 						//如果正常获取节点内容
 						if(node&&node.nodeValue!=null){

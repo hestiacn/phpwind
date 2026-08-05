@@ -242,7 +242,7 @@ class PwDesignService {
 	               $this->copyRecur($fromFolder . '/' . $file, $toFolder . '/' . $file);
 	            }else {
 	                @copy($fromFolder . '/' . $file, $toFolder . '/' . $file);
-	                @chmod($toFolder . '/' . $file, 0777);
+	                @chmod($toFolder . '/' . $file, 0644);
 	            }
 	        }
 	    }

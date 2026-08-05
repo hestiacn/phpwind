@@ -99,7 +99,7 @@ abstract class WindError extends WindModule {
 		$fileLines = array();
 		if (is_file($file)) {
 			$currentLine = $line - 1;
-			$fileLines = explode("\n", file_get_contents($file, null, null, 0, 10000000));
+			$fileLines = explode("\n", file_get_contents($file, false, null, 0, 10000000));
 			$topLine = $currentLine - 5;
 			$fileLines = array_slice($fileLines, $topLine > 0 ? $topLine : 0, 10, true);
 			if (($count = count($fileLines)) > 0) {
@@ -107,7 +107,7 @@ abstract class WindError extends WindModule {
 				foreach ($fileLines as $line => &$fileLine)
 					$fileLine = " " . htmlspecialchars(
 						str_pad($line + 1, $padLen, "0", STR_PAD_LEFT) . ": " . str_replace("\t", 
-							"    ", rtrim($fileLine)), null, "UTF-8");
+							"    ", rtrim($fileLine)), ENT_QUOTES, "UTF-8");
 			}
 		}
 		return array($fileLines, $trace);

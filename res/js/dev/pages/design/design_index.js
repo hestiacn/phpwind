@@ -1906,7 +1906,7 @@
 			clone.find('div.J_mod_layout').removeAttr('style');			//外框的style不提交
 			clone.find('style').remove();														//拿掉style标签
 
-			if($.browser.msie) {
+			if(window.ActiveXObject || "ActiveXObject" in window) {
 				//jQuery1.8 sizzlejs部分 会增加 sizset=""属性
 				var elem_sizset = clone.find('[sizset]');
 				
@@ -1919,7 +1919,7 @@
 			for(k=0;k<box.length;k++) {
 				var _id = $(box[k]).data('id');
 				if(_id) {
-					if($.browser.msie) {
+					if(window.ActiveXObject || "ActiveXObject" in window) {
 						var el_module = document.createElement('design');
 						el_module.id = 'D_mod_'+ _id;
 						el_module.setAttribute('role', 'module');
@@ -1932,7 +1932,7 @@
 
 			var html = clone.html();
 
-			if($.browser.msie) {
+			if(window.ActiveXObject || "ActiveXObject" in window) {
 				//jQuery1.8 sizzlejs部分 ie下会增加 sizcache***="" 随机数属性
 				html = html.replace(/sizcache\d+="(?:null|\d|.+)"/g, '');
 			}

@@ -13,7 +13,7 @@ Wind::import('WIND:viewer.IWindView');
  * :模板编译目录,输入规则同'template-dir'.(注意:该目录需要可写权限).
  * 默认配置支持如下：<code> array(
  * 'template-dir' => 'template',
- * 'template-ext' => 'htm',
+ * 'template-ext' => 'html',
  * 'is-compile' => '0',
  * 'compile-dir' => 'DATA:template',
  * 'compile-ext' => 'tpl', //模板后缀
@@ -27,7 +27,7 @@ Wind::import('WIND:viewer.IWindView');
  * 'scope' => 'prototype',	//注意:命名空间为'prototype'
  * 'config' => array(
  * 'template-dir' => 'template',
- * 'template-ext' => 'htm',
+ * 'template-ext' => 'html',
  * 'is-compile' => '0',
  * 'compile-dir' => 'compile.template',
  * 'compile-ext' => 'tpl',

@@ -154,7 +154,7 @@
 				
 				Wind.Util.LocalStorage.set('quickReply',val);
 			};
-			if($.browser.msie) {
+			if(window.ActiveXObject || "ActiveXObject" in window) {
 				$ele[0].onpropertychange = function(event) {
 				    set();
 				}
@@ -325,7 +325,7 @@
 				textarea = wrap.find('textarea');
 
 			textarea.focus().val('@'+ username +'：');
-			if(!$.browser.msie) {
+			if(!(window.ActiveXObject || "ActiveXObject" in window)) {
 				//chrome 光标定位最后
 				textarea[0].setSelectionRange(100,100);
 			}
@@ -548,7 +548,7 @@
 (function(){
 	var floor_copy = $('.J_floor_copy');
 
-	if(!$.browser.msie && !Wind.Util.flashPluginTest(9)) {
+	if(!(window.ActiveXObject || "ActiveXObject" in window) && !Wind.Util.flashPluginTest(9)) {
 		floor_copy.on('click', function(){
 			if(confirm('您的浏览器尚未安装flash插件，楼层地址复制不可用！点击确定下载')) {
 				window.open('http://get.adobe.com/cn/flashplayer/');

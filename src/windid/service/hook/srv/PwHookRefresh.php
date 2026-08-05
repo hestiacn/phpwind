@@ -27,7 +27,7 @@ class PwHookRefresh {
 				'app_name' => '系统',
 				'created_time' => time(),
 				'document' => implode("\r\n",
-					array($v['description'], implode("\n", (array) $v['param']), $v['interface'])));
+					array($v['description'] ?? '', implode("\n", (array) ($v['param'] ?? '')), $v['interface'] ?? '')));
 			foreach ($v['list'] as $k1 => $v1) {
 				$inject[] = array(
 					'hook_name' => $k,

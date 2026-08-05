@@ -35,7 +35,7 @@ return array(
 'redis.servers' => array(
 	'default' => array(
 		array(
-			'host' => '10.12.83.10',
+			'host' => '127.0.0.1',
 			'port' => 6379,
 			'pconn' => false,
 			'timeout' => 0,

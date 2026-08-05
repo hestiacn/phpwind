@@ -12,7 +12,7 @@ class PwDesignExportZip {
 	protected $pageid = 0;
 	protected $folder = '';
 	
-	private $_tplExt = '.htm';
+	private $_tplExt = '.html';
 	private $_files = array();
 	private $_moduleConf = array();
 	
@@ -48,7 +48,7 @@ class PwDesignExportZip {
 				$file['data'] = $this->xmlFormat($config, $charset);
 			} else {
 				$ext = strtolower(substr(strrchr($file['filename'], '.'), 1));
-				if (in_array($ext, array('css', 'js', 'htm'))) {
+				if (in_array($ext, array('css', 'js', 'html'))) {
 					$file['data'] = WindConvert::convert($file['data'], $charset, $fromCharset);
 				}
 			}

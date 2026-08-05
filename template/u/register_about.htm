@@ -1,12 +1,15 @@
-<!doctype html>
-<html>
+<!DOCTYPE html>
+<html lang="{@Wekit::V('lang')}">
 <head>
-<template source='TPL:common.head' suffix='htm' />
+<meta charset="{@Wekit::V('charset')}">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<template source='TPL:common.head' suffix='html' />
 <link href="{@theme:css}/register.css?v={@NEXT_RELEASE}" rel="stylesheet" />
 </head>
 <body>
 <div class="wrap">
-<template source='TPL:common.header' suffix='htm'/>
+<template source='TPL:common.header' suffix='html'/>
 	<div class="main_wrap">
 		<!--#if ($type == 'activeEmail') {#-->
 			<meta http-equiv="refresh" content="3; url={@G:url.base}" />
@@ -45,7 +48,7 @@
 			</div>
 		<!--#}#-->
 	</div>
-<template source='TPL:common.footer' suffix='htm'/>
+<template source='TPL:common.footer' suffix='html'/>
 {$synLogin|html}
 <script>
 Wind.use('jquery', 'global');

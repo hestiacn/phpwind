@@ -34,6 +34,10 @@ class WindCookie {
 		if (empty($name)) return false;
 		$encode && $value && $value = base64_encode($value);
 		$path = $path ? $path : '/';
+		$domain = $domain ?? '';
+		$expires = $expires ?? 0;
+		$secure = $secure ?? false;
+		$httponly = $httponly ?? false;
 		setcookie($name, $value, $expires, $path, $domain, $secure, $httponly);
 		return true;
 	}

@@ -48,7 +48,7 @@ class WindWebFrontController extends AbstractWindFrontController {
 				'scope' => 'application', 
 				'config' => array(
 					'template-dir' => 'template', 
-					'template-ext' => 'htm', 
+					'template-ext' => 'html', 
 					'is-compile' => '1', 
 					'compile-dir' => 'compile.template', 
 					'compile-ext' => 'tpl', 

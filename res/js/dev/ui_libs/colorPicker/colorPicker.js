@@ -68,7 +68,7 @@
 
         //ie6下用iframe遮盖
         var _self = this;
-        if($.browser.msie && $.browser.version < 7 ) {
+        if((window.ActiveXObject || "ActiveXObject" in window) && $.browser.version < 7 ) {
             Wind.use('bgiframe',function() {
                 _self.container.bgiframe();
             });

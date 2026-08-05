@@ -3,7 +3,7 @@
  *
  * @author jinling.su<emily100813@gmail.com> 2012-5-28
  * @link http://www.phpwind.com
- * @copyright Copyright &copy; 2003-2010 phpwind.com
+ * @copyright Copyright &copy; 2003-2026 larawind.org
  * @version $Id: IndexController.php 24585 2013-02-01 04:02:37Z jieyin $
  */
 class IndexController extends PwBaseController {

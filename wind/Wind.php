@@ -10,7 +10,7 @@ define('WIND_PATH', dirname(__FILE__));
  * 10: 2 log 
  * 11: 3 window|log
  */
-!defined('WIND_DEBUG') && define('WIND_DEBUG', 0);
+!defined('WIND_DEBUG') && define('WIND_DEBUG', 3);
 /**
  *
  * @author Qiong Wu <papa0924@gmail.com> 2011-10-9
@@ -19,7 +19,7 @@ define('WIND_PATH', dirname(__FILE__));
  * @version $Id: Wind.php 3904 2013-01-08 07:01:26Z yishuo $
  */
 class Wind {
-	public static $isDebug = 0;
+	public static $isDebug = 3;
 	public static $_imports = array();
 	public static $_classes = array();
 	private static $_extensions = 'php';
@@ -321,41 +321,45 @@ class Wind {
 	 */
 	private static function _loadBaseLib() {
 		self::$_classes = array(
-			'AbstractWindBootstrap' => 'base/AbstractWindBootstrap', 
-			'AbstractWindFrontController' => 'base/AbstractWindFrontController', 
-			'AbstractWindApplication' => 'base/AbstractWindApplication', 
-			'IWindController' => 'base/IWindController', 
-			'IWindRequest' => 'base/IWindRequest', 
-			'IWindResponse' => 'base/IWindResponse', 
-			'WindActionException' => 'base/WindActionException', 
-			'WindEnableValidateModule' => 'base/WindEnableValidateModule', 
-			'WindError' => 'base/WindError', 
-			'WindErrorMessage' => 'base/WindErrorMessage', 
-			'WindException' => 'base/WindException', 
-			'WindFactory' => 'base/WindFactory', 
-			'WindFinalException' => 'base/WindFinalException', 
-			'WindForwardException' => 'base/WindForwardException', 
-			'WindModule' => 'base/WindModule', 
-			'WindActionFilter' => 'filter/WindActionFilter', 
-			'WindHandlerInterceptor' => 'filter/WindHandlerInterceptor', 
-			'WindHandlerInterceptorChain' => 'filter/WindHandlerInterceptorChain', 
-			'WindLogger' => 'log/WindLogger', 
-			'WindLangResource' => 'i18n/WindLangResource', 
-			'WindConfigParser' => 'parser/WindConfigParser', 
-			'WindArray' => 'utility/WindArray', 
-			'WindConvert' => 'utility/WindConvert', 
-			'WindCookie' => 'utility/WindCookie', 
-			'WindDate' => 'utility/WindDate', 
-			'WindFile' => 'utility/WindFile', 
-			'WindFolder' => 'utility/WindFolder', 
-			'WindGeneralDate' => 'utility/WindGeneralDate', 
-			'WindImage' => 'utility/WindImage', 
-			'WindJson' => 'utility/WindJson', 
-			'WindPack' => 'utility/WindPack', 
-			'WindSecurity' => 'utility/WindSecurity', 
-			'WindString' => 'utility/WindString', 
-			'WindUrlHelper' => 'utility/WindUrlHelper', 
-			'WindUtility' => 'utility/WindUtility', 
+			'AbstractWindBootstrap' => 'base/AbstractWindBootstrap',
+			'AbstractWindFrontController' => 'base/AbstractWindFrontController',
+			'AbstractWindApplication' => 'base/AbstractWindApplication',
+			'IWindController' => 'base/IWindController',
+			'IWindRequest' => 'base/IWindRequest',
+			'IWindResponse' => 'base/IWindResponse',
+			'WindActionException' => 'base/WindActionException',
+			'WindEnableValidateModule' => 'base/WindEnableValidateModule',
+			'WindError' => 'base/WindError',
+			'WindErrorMessage' => 'base/WindErrorMessage',
+			'WindException' => 'base/WindException',
+			'WindFactory' => 'base/WindFactory',
+			'WindFinalException' => 'base/WindFinalException',
+			'WindForwardException' => 'base/WindForwardException',
+			'WindModule' => 'base/WindModule',
+			'WindActionFilter' => 'filter/WindActionFilter',
+			'WindHandlerInterceptor' => 'filter/WindHandlerInterceptor',
+			'WindHandlerInterceptorChain' => 'filter/WindHandlerInterceptorChain',
+			'WindLogger' => 'log/WindLogger',
+			'WindLangResource' => 'i18n/WindLangResource',
+			'WindConfigParser' => 'parser/WindConfigParser',
+			'WindArray' => 'utility/WindArray',
+			'WindConvert' => 'utility/WindConvert',
+			'WindCookie' => 'utility/WindCookie',
+			'WindDate' => 'utility/WindDate',
+			'WindFile' => 'utility/WindFile',
+			'WindFolder' => 'utility/WindFolder',
+			'WindGeneralDate' => 'utility/WindGeneralDate',
+			'WindImage' => 'utility/WindImage',
+			'WindJson' => 'utility/WindJson',
+			'WindPack' => 'utility/WindPack',
+			'WindSecurity' => 'utility/WindSecurity',
+			'WindString' => 'utility/WindString',
+			'WindUrlHelper' => 'utility/WindUrlHelper',
+			'WindUtility' => 'utility/WindUtility',
+			'PwCache' => 'src/library/engine/PwCache',
+			'WindValidator' => 'utility/WindValidator',
+			'AbstractWindPdoAdapter' => 'db/AbstractWindPdoAdapter',
+			'WindMysqlPdoAdapter' => 'db/mysql/WindMysqlPdoAdapter',
 			'WindValidator' => 'utility/WindValidator');
 	}
 }

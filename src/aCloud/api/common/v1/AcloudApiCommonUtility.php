@@ -3,7 +3,7 @@
 /**
  * @author jinling.sujl<emily100813@gmail.com> 2010-11-2
  * @link http://www.phpwind.com
- * @copyright Copyright &copy; 2003-2010 phpwind.com
+ * @copyright Copyright &copy; 2003-2026 larawind.org
  * @license
  */
 require_once Wind::getRealPath ( "ACLOUD_VER:common.ACloudVerCommonFactory" );

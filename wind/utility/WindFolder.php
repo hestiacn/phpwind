@@ -117,7 +117,7 @@ class WindFolder {
 	 * @param int $permissions 权限
 	 * @return boolean
 	 */
-	public static function mk($path, $permissions = 0777) {
+	public static function mk($path, $permissions = 0755) {
 		return @mkdir($path, $permissions);
 	}
 
@@ -128,7 +128,7 @@ class WindFolder {
 	 * @param int $permissions 权限
 	 * @return boolean
 	 */
-	public static function mkRecur($path, $permissions = 0777) {
+	public static function mkRecur($path, $permissions = 0755) {
 		if (is_dir($path)) return true;
 		$_path = dirname($path);
 		if ($_path !== $path) self::mkRecur($_path, $permissions);

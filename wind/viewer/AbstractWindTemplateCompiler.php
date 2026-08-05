@@ -96,7 +96,7 @@ abstract class AbstractWindTemplateCompiler extends WindHandlerInterceptor {
 			if (!isset($this->_propertiesCache[$value])) {
 				$this->_propertiesCache[$value] = $this->$value;
 			}
-			preg_match('/(?<=' . preg_quote($value) . '=([\'\"]))(.*?)(?=\1)/ie', $content, $result);
+			preg_match('/(?<=' . preg_quote($value) . '=([\'"]))(.*?)(?=\1)/i', $content, $result);
 			$this->$value = $result ? $result[0] : $this->_propertiesCache[$value];
 		}
 	}

@@ -75,13 +75,16 @@ class PwDesignThreadDataService extends PwDesignModelBase{
 		return $property;
 	}
 	
-	protected  function getData($field, $order, $limit, $offset) {
+	protected function getData($field, $order, $limit, $offset) {
 		Wind::import('SRV:forum.vo.PwThreadSo');
 		$so = new PwThreadSo();
 		$time = Pw::getTime();
 		$so->setDisabled(0);
-		$field['tids'] && $so->setTid(explode(' ', $field['tids']));
-		if ($field['usernames']) {
+		
+		if (!empty($field['tids'])) {
+			$so->setTid(explode(' ', $field['tids']));
+		}
+		if (!empty($field['usernames'])) {
 			$usernames = explode(' ', $field['usernames']);
 			foreach ($usernames AS &$username) $username = trim($username);
 			$users = Wekit::load('user.PwUser')->fetchUserByName($usernames);
@@ -92,19 +95,35 @@ class PwDesignThreadDataService extends PwDesignModelBase{
 				return array();
 			}
 		}
-		$field['keywords'] && $so->setKeywordOfTitle(trim($field['keywords']));
-		$field['mapFid'] && $so->setFid($field['mapFid']);//修正后的fids
-		$field['special'] && $so->setSpecial($field['special']);
-		$field['istop'] && $so->setTopped($field['istop']);
-		$field['ispic'] && $so->setHasImage($field['ispic']);
+		if (!empty($field['keywords'])) {
+			$so->setKeywordOfTitle(trim($field['keywords']));
+		}
+		if (!empty($field['mapFid'])) {
+			$so->setFid($field['mapFid']);
+		}
+		if (!empty($field['special'])) {
+			$so->setSpecial($field['special']);
+		}
+		if (!empty($field['istop'])) {
+			$so->setTopped($field['istop']);
+		}
+		if (!empty($field['ispic'])) {
+			$so->setHasImage($field['ispic']);
+		}
 		//$field['isattach'] && $so->setIsattach($field['isattach']);
-		$field['isdigest'] && $so->setDigest($field['isdigest']);
+		if (!empty($field['isdigest'])) {
+			$so->setDigest($field['isdigest']);
+		}
 		
-		$field['createdtime'] && $so->setCreateTimeStart($time-intval($field['createdtime']));
-		$field['createdtime'] && $so->setCreateTimeEnd($time);
+		if (!empty($field['createdtime'])) {
+			$so->setCreateTimeStart($time - intval($field['createdtime']));
+			$so->setCreateTimeEnd($time);
+		}
 		
-		$field['posttime'] && $so->setLastpostTimeStart($time-intval($field['posttime']));
-		$field['posttime'] && $so->setLastpostTimeEnd($time);
+		if (!empty($field['posttime'])) {
+			$so->setLastpostTimeStart($time - intval($field['posttime']));
+			$so->setLastpostTimeEnd($time);
+		}
 		
 		switch ($order) {
 			case '2':
@@ -125,8 +144,7 @@ class PwDesignThreadDataService extends PwDesignModelBase{
 		}
 		
 		$list = Wekit::load('forum.PwThread')->searchThread($so, $limit, $offset);
-		return $this->_buildSignKey($list, $field['ishighlight']);
-	
+		return $this->_buildSignKey($list, $field['ishighlight'] ?? null);
 	}
 
 	/**

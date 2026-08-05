@@ -273,7 +273,8 @@ class WindHttpRequest implements IWindRequest {
 	 * @return boolean 
 	 */
 	public function getIsAjaxRequest() {
-		return !strcasecmp($this->getServer('HTTP_X_REQUESTED_WITH'), 'XMLHttpRequest');
+		$requestedWith = $this->getServer('HTTP_X_REQUESTED_WITH');
+		return $requestedWith !== null && !strcasecmp($requestedWith, 'XMLHttpRequest');
 	}
 
 	/**
@@ -283,7 +284,8 @@ class WindHttpRequest implements IWindRequest {
 	 * @return boolean
 	 */
 	public function isSecure() {
-		return !strcasecmp($this->getServer('HTTPS'), 'on');
+		$https = $this->getServer('HTTPS');
+		return $https !== null && !strcasecmp($https, 'on');
 	}
 
 	/**

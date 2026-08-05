@@ -375,7 +375,7 @@ class UpgradeController extends WindController {
 			$tplPath = 'special_'.$v;
 			$result = $srv->defaultTemplate($k, $tplPath);
 			if ($result) {
-				WindFile::write($dir . $tplPath . '/template/index.htm', $this->_tpl());
+				WindFile::write($dir . $tplPath . '/template/index.html', $this->_tpl());
 				Wind::import('SRV:design.dm.PwDesignPortalDm');
 				$dm = new PwDesignPortalDm($v);
 			    $dm->setTemplate($tplPath);
@@ -403,7 +403,7 @@ class UpgradeController extends WindController {
 	               $this->copyRecur($fromFolder . '/' . $file, $toFolder . '/' . $file);
 	            }else {
 	                @copy($fromFolder . '/' . $file, $toFolder . '/' . $file);
-	                @chmod($toFolder . '/' . $file, 0777);
+	                @chmod($toFolder . '/' . $file, 0644);
 	            }
 	        }
 	    }
@@ -417,9 +417,12 @@ class UpgradeController extends WindController {
 	
 	private function _tpl() {
 		return  <<<TPL
-<!doctype html>
-<html>
+<!DOCTYPE html>
+<html lang="{@Wekit::V('lang')}">
 <head>
+<meta charset="{@Wekit::V('charset')}">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
 <template source='TPL:common.head' load='true' />
 </head>
 <body>

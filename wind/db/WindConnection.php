@@ -139,10 +139,10 @@ class WindConnection extends WindModule {
 	public function setAttribute($attribute, $value = null) {
 		if (!$attribute) return;
 		if ($this->_dbHandle !== null) {
-            $this->_dbHandle->setAttribute($attribute, $value);
-        } else{
-            $this->_attributes[$attribute] = $value;
-        }
+			$this->_dbHandle->setAttribute($attribute, $value);
+		} else{
+			$this->_attributes[$attribute] = $value;
+		}
 	}
 
 	/**
@@ -288,12 +288,12 @@ class WindConnection extends WindModule {
 	public function init() {
 		try {
 			if ($this->_dbHandle !== null) return;
-			$driverName = $this->getDriverName();
-			$dbHandleClass = "WIND:db." . $driverName . ".Wind" . ucfirst($driverName) . "PdoAdapter";
-			$dbHandleClass = Wind::import($dbHandleClass);
+			$dbHandleClass = 'WindMysqlPdoAdapter';
+			if (!class_exists('AbstractWindPdoAdapter', false)) {
+				require_once dirname(__FILE__) . '/AbstractWindPdoAdapter.php';
+			}
 			$this->_dbHandle = new $dbHandleClass($this->_dsn, $this->_user, $this->_pwd, (array) $this->_attributes);
 			$this->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
-            $this->setAttribute(PDO::MYSQL_ATTR_USE_BUFFERED_QUERY, true);
 			$this->_dbHandle->setCharset($this->_charset);
 		} catch (PDOException $e) {
 			$this->close();

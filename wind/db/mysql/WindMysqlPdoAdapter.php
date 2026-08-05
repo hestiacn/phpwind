@@ -23,8 +23,8 @@ class WindMysqlPdoAdapter extends AbstractWindPdoAdapter {
 	public function setCharset($charset) {
 		if ($charset) {
 			$charset = $this->quote($charset);
-            $this->query(sprintf("set character_set_connection= %s, character_set_results= %s, character_set_client=binary, sql_mode='';", $charset, $charset));
-            $this->query("set names {$charset}");
+			$this->query(sprintf("set character_set_connection= %s, character_set_results= %s, character_set_client=binary, sql_mode='';", $charset, $charset));
+			$this->query("set names {$charset}");
 		}
 	}
 
@@ -78,6 +78,7 @@ class WindMysqlPdoAdapter extends AbstractWindPdoAdapter {
 		if (empty($variable) || !is_array($variable)) return '';
 		$_returns = array();
 		foreach ($variable as $value) {
+			if ($value === null) $value = '';
 			$_returns[] = $this->quote($value);
 		}
 		return '(' . implode(', ', $_returns) . ')';
@@ -116,6 +117,11 @@ class WindMysqlPdoAdapter extends AbstractWindPdoAdapter {
 		if (!is_array($array)) return '';
 		$str = array();
 		foreach ($array as $key => $val) {
+			if (is_array($val)) {
+				$val = serialize($val);
+			} elseif ($val === null) {
+				$val = '';
+			}
 			$str[] = $this->fieldMeta($key) . '=' . $this->quote($val);
 		}
 		return $str ? implode(',', $str) : '';

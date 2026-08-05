@@ -338,7 +338,7 @@ class PwSystemHelper
             }
         }
         $exist = file_exists($pathfile);
-        @chmod($pathfile, 0777);
+        @chmod($pathfile, 0644);
         $fp = @fopen($pathfile, 'ab');
         if ($fp === false) {
             return false;

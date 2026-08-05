@@ -62,16 +62,16 @@ class WindidConfig {
 	}
 
 	/**
-	 * 批量设置配置信息
-	 * 
-	 * @param string $namespace 模块名称
-	 * @param array $array 配置信息数组 array('name' => array('value' => '', 'descrip' => '')
-	 * @return boolean
-	 */
+	* 批量设置配置信息
+	* 
+	* @param string $namespace 模块名称
+	* @param array $array 配置信息数组 array('name' => array('value' => '', 'descrip' => '')
+	* @return boolean
+	*/
 	public function setConfigs($namespace, $array) {
 		if (empty($namespace) || empty($array) || !is_array($array)) return false;
 		foreach ($array as $key => $item) {
-			$this->setConfig($namespace, $key, $item['value'], $item['descrip']);
+			$this->setConfig($namespace, $key, $item['value'], $item['descrip'] ?? null);
 		}
 		return true;
 	}

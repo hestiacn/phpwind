@@ -40,7 +40,7 @@ class AdminManagerService {
 		if (!$user) {
 			return array();
 		}
-		if (Pw::getPwdCode($user['password']) != $password) {
+		if (!password_verify($password, $user['password'])) {
 			return array();
 		}
 		$auth = Wekit::load('ADMIN:service.AdminAuth');
@@ -67,4 +67,3 @@ class AdminManagerService {
 			array('{service}' => __CLASS__, '{userservice}' => 'IAdminUserDependenceService'));
 	}
 }
-?>

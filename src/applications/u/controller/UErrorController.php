@@ -3,7 +3,7 @@ Wind::import('APPS:u.service.helper.PwUserHelper');
 /**
  * @author xiaoxia.xu <xiaoxia.xuxx@aliyun-inc.com> 
  * @link http://www.phpwind.com
- * @copyright Copyright ©2003-2010 phpwind.com
+ * @copyright Copyright ©2003-2026 larawind.org
  * @license
  */
 
@@ -26,7 +26,7 @@ class UErrorController extends PwErrorController {
 		$this->setOutput($userForm->getData(), 'data');
 		$this->setOutput($this->state, 'state');
 		$this->setTemplatePath('TPL:u');
-		$this->setTemplateExt('htm');
+		$this->setTemplateExt('html');
 		$this->setTemplate('register');
 	}
 	
@@ -41,7 +41,7 @@ class UErrorController extends PwErrorController {
 		$userForm = $this->getInput('pwUserLoginForm');
 		$this->setOutput($userForm->getData(), 'data');
 		$this->setTemplatePath('TPL:u');
-		$this->setTemplateExt('htm');
+		$this->setTemplateExt('html');
 		$this->setTemplate('login');
 	}
 }

@@ -264,8 +264,8 @@ class PwGenerateApplication {
 	}
 
 	private function _resolveTemplate() {
-		$index = $this->baseDir . '/template/index_run.htm';
-		$admin = $this->baseDir . '/template/admin/manage_run.htm';
+		$index = $this->baseDir . '/template/index_run.html';
+		$admin = $this->baseDir . '/template/admin/manage_run.html';
 		WindFile::write($index, strtr(WindFile::read($index), array('{{alias}}' => $this->alias)));
 		WindFile::write($admin, strtr(WindFile::read($admin), array('{{alias}}' => $this->alias)));
 	}

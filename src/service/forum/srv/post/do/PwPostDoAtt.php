@@ -42,7 +42,7 @@ class PwPostDoAtt extends PwPostDoBase {
 	}
 
 	public function createHtmlBeforeContent() {
-		//include Wind::getRealPath('TPL:bbs.post_att.htm', true);
+		//include Wind::getRealPath('TPL:bbs.post_att.html', true);
 		//displayPostAttHtml($this);
 	}
 

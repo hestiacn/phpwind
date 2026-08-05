@@ -25,12 +25,19 @@ abstract class AbstractWindPdoAdapter extends PDO {
 		return isset($this->_typeMap[gettype($variable)]) ? $this->_typeMap[gettype($variable)] : PDO::PARAM_STR;
 	}
 
-	/* (non-PHPdoc)
+	/**
+	 * (non-PHPdoc)
 	 * @see PDO::quote()
 	 */
-	public function quote($value, $type = null) {
-		if (is_array($value) || is_object($value)) return "''";
-		return parent::quote($value, $type ? $type : $this->_getPdoDataType(gettype($value)));
+	public function quote(string $string, int $type = PDO::PARAM_STR): string|false
+	{
+		if (is_array($string) || is_object($string) || $string === null) {
+			return "''";
+		}
+		if ($type === PDO::PARAM_STR) {
+			$type = $this->_getPdoDataType(gettype($string));
+		}
+		return parent::quote($string, $type);
 	}
 
 	/**

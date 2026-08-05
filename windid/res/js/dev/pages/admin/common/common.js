@@ -24,7 +24,7 @@
 		}
 	});
 
-	if($.browser.msie) {
+	if(window.ActiveXObject || "ActiveXObject" in window) {
 		//ie 都不缓存
 		$.ajaxSetup({
 			cache : false
@@ -122,7 +122,7 @@
 	if( ajaxForm_list.length ) {
 		Wind.use('dialog','ajaxForm',function() {
 
-			if($.browser.msie) {
+			if(window.ActiveXObject || "ActiveXObject" in window) {
 				//ie8及以下，表单中只有一个可见的input:text时，会整个页面会跳转提交
 				ajaxForm_list.on('submit', function(e){
 					//表单中只有一个可见的input:text时，enter提交无效
@@ -165,7 +165,7 @@
 				}
 
 				//ie处理placeholder提交问题
-				if($.browser.msie) {
+				if(window.ActiveXObject || "ActiveXObject" in window) {
 					form.find('[placeholder]').each(function() {
 						var input = $(this);
 						if(input.val() == input.attr('placeholder')) {
@@ -614,7 +614,7 @@ function popPos(wrap){
 			win_height = $(window).height(),
 			wrap_height = wrap.outerHeight();
 
-	if($.browser.msie && $.browser.version < 7) {
+	if((window.ActiveXObject || "ActiveXObject" in window) && $.browser.version < 7) {
 		ie6 = true;
 		pos = 'absolute';
 	}
@@ -657,7 +657,7 @@ Wind.Util.popPos = function(wrap){
 			win_height = $(window).height(),
 			wrap_height = wrap.outerHeight();
 
-	if($.browser.msie && $.browser.version < 7) {
+	if((window.ActiveXObject || "ActiveXObject" in window) && $.browser.version < 7) {
 		ie6 = true;
 	}
 

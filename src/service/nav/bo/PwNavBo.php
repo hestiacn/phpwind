@@ -32,8 +32,8 @@ class PwNavBo {
 	public function setRouter() {
 		$router = Wind::getComponent('router');
 		$this->router['m'] = $router->getModule(); 
-    	$this->router['c'] = $router->getController(); 
-    	$this->router['a'] = $router->getAction();
+		$this->router['c'] = $router->getController(); 
+		$this->router['a'] = $router->getAction();
 	}
 	
 	/**
@@ -135,47 +135,48 @@ class PwNavBo {
 	protected function routRating() {
 		$rating = array();
 		$rating[] = '';
-		$m = $this->router['m'];
-		$c = $this->router['c'];
-		$a = $this->router['a'];
+		$m = $this->router['m'] ?? 'default';
+		$c = $this->router['c'] ?? 'index';
+		$a = $this->router['a'] ?? 'run';
 		$rating[] = $m .'|'. $c .'|'. $a.'|';
-    	if ($m == 'bbs') { //帖子兼容
-    		$rating[] = $m .'|'. $c .'|'. $a .'|'.$this->forum['tid'].'|';
-    		$rating[] = $m .'|thread|'. $this->default['a'] .'|'.$this->forum['fid'].'|';
-    		if ($c == 'cate') {
-    			$rating[] = $m .'|cate|'. $this->default['a'] .'|'.$this->forum['fid'].'|';
-    		} else {
-    			$rating[] = $m .'|cate|'. $this->default['a'] .'|'.$this->forum['cateid'].'|';
-    		}
+		if ($m == 'bbs') { //帖子兼容
+			$rating[] = $m .'|'. $c .'|'. $a .'|'.($this->forum['tid'] ?? '').'|';
+			$rating[] = $m .'|thread|'. $this->default['a'] .'|'.($this->forum['fid'] ?? '').'|';
+			if ($c == 'cate') {
+				$rating[] = $m .'|cate|'. $this->default['a'] .'|'.($this->forum['fid'] ?? '').'|';
+			} else {
+				$rating[] = $m .'|cate|'. $this->default['a'] .'|'.($this->forum['cateid'] ?? '').'|';
+			}
 			$rating[] = $m .'|'. $this->default['c'] .'|'. $this->default['a'].'|';
-    		$rating[] = $m .'|forumlist|'. $this->default['a'] .'|';
-    		$rating[] = $m .'|forum|'. $this->default['a'] .'|';
-    	}
-    	if ($m == 'special') { //门户兼容
-    		$id = Wind::getApp()->getRequest()->getGet('id');
-    		$rating[] = $m .'|'.$c.'|'. $a .'|'.$id.'|';
-    	}
-    	
-    	if ($m == 'app') { //应用中心兼容
-    		$id = Wind::getApp()->getRequest()->getGet('app');
-    		$rating[] = $m .'|'.$c.'|'. $a .'|'.$id.'|';
-    		$rating[] = 'appcenter| '.$c.' |'. $a .'|';
-    	}
-    	
-    	if ($m == 'like') {
-    		$rating[] = 'like|like|run|';
-    	}
-    	
-    	$rating[] = $m .'|'. $c .'|'. $this->default['a'].'|';
-    	$rating[] = $m .'|'. $this->default['c'] .'|'. $this->default['a'].'|';
-    	$home = Wekit::C('site', 'homeRouter');
-    	$rating[] = $home['m'] .'|'. $home['c'] .'|'. $home['a'].'|';
-    	$rating[] = $this->default['m'] .'|'. $this->default['c'] .'|'. $this->default['a'].'|';
-    	return $rating;
+			$rating[] = $m .'|forumlist|'. $this->default['a'] .'|';
+			$rating[] = $m .'|forum|'. $this->default['a'] .'|';
+		}
+		if ($m == 'special') { //门户兼容
+			$id = Wind::getApp()->getRequest()->getGet('id') ?? '';
+			$rating[] = $m .'|'.$c.'|'. $a .'|'.$id.'|';
+		}
+		
+		if ($m == 'app') { //应用中心兼容
+			$id = Wind::getApp()->getRequest()->getGet('app') ?? '';
+			$rating[] = $m .'|'.$c.'|'. $a .'|'.$id.'|';
+			$rating[] = 'appcenter| '.$c .' |'. $a .'|';
+		}
+		
+		if ($m == 'like') {
+			$rating[] = 'like|like|run|';
+		}
+		
+		$rating[] = $m .'|'. $c .'|'. $this->default['a'].'|';
+		$rating[] = $m .'|'. $this->default['c'] .'|'. $this->default['a'].'|';
+		$home = Wekit::C('site', 'homeRouter');
+		$rating[] = ($home['m'] ?? 'default') .'|'. ($home['c'] ?? 'index') .'|'. ($home['a'] ?? 'run').'|';
+		$rating[] = $this->default['m'] .'|'. $this->default['c'] .'|'. $this->default['a'].'|';
+		return $rating;
 	}
 
 	public function bindHtml($data = '') {
-		list($color, $bold, $italic, $underline) = explode('|', $data['style']);
+		$style = array_pad(explode('|', $data['style'] ?? ''), 4, '');
+		list($color, $bold, $italic, $underline) = $style;
 		$html = '<a href="'.$this->_checkUrl($data['link']).'"';
 		if ($data['alt']) {
 			$html .= ' title="'.$data['alt'].'"';

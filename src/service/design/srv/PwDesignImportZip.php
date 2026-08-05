@@ -15,7 +15,7 @@ class PwDesignImportZip {
 	protected $tplPath = '';
 	
 	private $_files = array();
-	private $_tplExt = '.htm';
+	private $_tplExt = '.html';
 	
 	public function __construct($pageBo) {
 		$this->pageid = $pageBo->pageid;
@@ -42,7 +42,7 @@ class PwDesignImportZip {
 		Wind::import('LIB:utility.PwZip');
 		$config = array();
 		$_isTpl = false;
-		$extension = array('htm','js','gif','jpg','jpeg','txt','png','css','xml');
+		$extension = array('html','js','gif','jpg','jpeg','txt','png','css','xml');
 		$zip = new PwZip();
 		$xml = new WindXmlParser('1.0', Wekit::app()->charset);
 		if (!$fileData = $zip->extract($filename)) return new PwError("DESIGN:upload.file.error");

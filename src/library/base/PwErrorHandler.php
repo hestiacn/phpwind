@@ -45,7 +45,7 @@ class PwErrorHandler extends WindError {
 		$errDir = Wind::getRealPath($this->errorDir, false);
 		if ($this->isClosed)
 			$errPage = 'close';
-		elseif (is_file($errDir . '/' . $errorcode . '.htm'))
+		elseif (is_file($errDir . '/' . $errorcode . '.php'))
 			$errPage = $errorcode;
 		else
 			$errPage = 'error';
@@ -71,10 +71,12 @@ class PwErrorHandler extends WindError {
 	private function render($__vars, $errorcode, $errDir, $errPage) {
 		@extract($__vars, EXTR_REFS);
 		unset($__vars);
-		ob_start();
+		if (ob_get_level() === 0) {
+			ob_start();
+		}
 		$this->getResponse()->setStatus($errorcode);
 		$this->getResponse()->sendHeaders();
-		require $errDir . '/' . $errPage . '.htm';
+		require $errDir . '/' . $errPage . '.php';
 		exit();
 	}
 }

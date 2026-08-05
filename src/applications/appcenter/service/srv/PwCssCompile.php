@@ -16,7 +16,7 @@ class PwCssCompile {
 	 */
 	public function doCompile($__css = null) {
 		if ($__css === null) $__css = Wekit::C('css');
-		$template = Wind::getRealPath('TPL:appcenter.admin.head_css.htm', true);
+		$template = Wind::getRealPath('TPL:appcenter.admin.head_css.html', true);
 		ob_start();
 		include $template;
 		$style = ob_get_clean();

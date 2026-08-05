@@ -22,7 +22,7 @@ abstract class PwPostAction extends PwBaseHookService {
 	protected $userDm = null;
 	protected $postDm;
 	
-	public function __construct($fid, PwUserBo $user = null) {
+	public function __construct($fid, ?PwUserBo $user = null) {
 		$this->forum = new PwForumBo($fid);
 		$this->user = $user ? $user : Wekit::getLoginUser();
 		$this->isBM = $this->forum->isBM($this->user->username);

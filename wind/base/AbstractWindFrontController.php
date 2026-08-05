@@ -251,15 +251,34 @@ abstract class AbstractWindFrontController {
 	 * @param Exception $exception
 	 */
 	public function _exceptionHandle($exception) {
+		// 防止无限递归
+		static $handling = false;
+		if ($handling) {
+			// 直接输出错误，避免递归
+			echo '<h2>Exception during exception handling</h2>';
+			echo '<p>' . $exception->getMessage() . '</p>';
+			echo '<p>' . $exception->getFile() . ':' . $exception->getLine() . '</p>';
+			exit;
+		}
+		$handling = true;
+		
 		restore_exception_handler();
-		/* @var $error WindError */
-		$error = $this->_app->getFactory()->getInstance('error', 
-			array(
-				$this->_config['web-apps'][$this->_appName]['error-dir'], 
-				$this->_config['isclosed']));
-		$error->exceptionHandle($exception);
+		try {
+			/* @var $error WindError */
+			$error = $this->_app->getFactory()->getInstance('error', 
+				array(
+					$this->_config['web-apps'][$this->_appName]['error-dir'], 
+					$this->_config['isclosed']));
+			$error->exceptionHandle($exception);
+		} catch (Exception $e) {
+			// 如果 error 组件也抛异常，直接输出
+			echo '<h2>Uncaught error with message</h2>';
+			echo '<p>' . $exception->getMessage() . '</p>';
+			echo '<p>File: ' . $exception->getFile() . ':' . $exception->getLine() . '</p>';
+			exit;
+		}
+		$handling = false;
 	}
-
 	/**
 	 * 根据配置名取得相应的配置
 	 * 当<i>configName</i>为空时则返回整个配置.当配置值不存在时返回默认值.默认值默认为空

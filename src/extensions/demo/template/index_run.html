@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="{@Wekit::V('lang')}">
+<head>
+<meta charset="{@Wekit::V('charset')}">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<title>demo应用</title>
+</head>
+<body>
+<h1>Hello World!</h1>
+<p>
+调用包内图片：<img alt="hello" src="{@G:url.extres}/demo/images/logo.jpg"><br>
+</p>
+<p>
+调用代码：<?php echo htmlspecialchars('<img alt="hello" src="{@G:url.extres}/demo/images/logo.jpg">'); ?>
+</p>
+</body>
+</html>

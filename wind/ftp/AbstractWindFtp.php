@@ -187,7 +187,7 @@ abstract class AbstractWindFtp {
 	 * @param string $permissions 创建的文件夹的权限
 	 * @return boolean 创建成功返回true创建失败返回false
 	 */
-	public function mkdirs($dir, $permissions = 0777) {
+	public function mkdirs($dir, $permissions = 0755) {
 		$dir = explode('/', WindSecurity::escapePath($dir));
 		$dirs = '';
 		$result = false;

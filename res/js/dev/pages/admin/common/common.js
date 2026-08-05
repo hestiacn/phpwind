@@ -24,13 +24,6 @@
 		}
 	});
 
-	if($.browser.msie) {
-		//ie 都不缓存
-		$.ajaxSetup({
-			cache : false
-		});
-	}
-
 	//不支持placeholder浏览器下对placeholder进行处理
 	if(document.createElement('input').placeholder !== '') {
 		$('[placeholder]').focus(function() {
@@ -58,9 +51,6 @@
 
 	//提交按钮是否固定底部
 	setBtnWrap();
-	/*$(window).on('resize', function(){
-		setBtnWrap(true);
-	});*/
 	function setBtnWrap(reset){
 		if(parent.Wind && parent.Wind.dialog) {
 			//过滤弹窗
@@ -122,18 +112,8 @@
 	if( ajaxForm_list.length ) {
 		Wind.use('dialog','ajaxForm',function() {
 
-			if($.browser.msie) {
-				//ie8及以下，表单中只有一个可见的input:text时，会整个页面会跳转提交
-				ajaxForm_list.on('submit', function(e){
-					//表单中只有一个可见的input:text时，enter提交无效
-					e.preventDefault();
-				});
-			}
-
 			$('button.J_ajax_submit_btn').on('click', function(e) {
 				e.preventDefault();
-				/*var btn = $(this).find('button.J_ajax_submit_btn'),
-					form = $(this);*/
 				var btn = $(this),
 					form = btn.parents('form.J_ajaxForm');
 
@@ -164,37 +144,21 @@
 					return false;
 				}
 
-				//ie处理placeholder提交问题
-				if($.browser.msie) {
-					form.find('[placeholder]').each(function() {
-						var input = $(this);
-						if(input.val() == input.attr('placeholder')) {
-							input.val('');
-						}
-					});
-				}
-
 				form.ajaxSubmit({
-					url : btn.data('action') ? btn.data('action') : form.attr('action'),			//按钮上是否自定义提交地址(多按钮情况)
+					url : btn.data('action') ? btn.data('action') : form.attr('action'),
 					dataType	: 'json',
 					beforeSubmit: function(arr, $form, options) {
 						var text = btn.text();
-
-						//按钮文案、状态修改
 						btn.text(text +'中...').prop('disabled',true).addClass('disabled');
 					},
 					success		: function(data, statusText, xhr, $form) {
 						var text = btn.text();
-
-						//按钮文案、状态修改
 						btn.removeClass('disabled').text(text.replace('中...', '')).parent().find('span').remove();
 
 						if( data.state === 'success' ) {
 							$( '<span class="tips_success">' + data.message + '</span>' ).appendTo(btn.parent()).fadeIn('slow').delay( 1000 ).fadeOut(function() {
 								if(data.referer) {
-									//返回带跳转地址
 									if(window.parent.Wind.dialog) {
-										//iframe弹出页
 										window.parent.location.href = decodeURIComponent(data.referer);
 									}else {
 										window.location.href = decodeURIComponent(data.referer);
@@ -237,7 +201,7 @@
 					message	: msg ? msg : '确定要删除吗？',
 					type	: 'confirm',
 					isMask	: false,
-					follow	: $(this),//跟随触发事件的元素显示
+					follow	: $(this),
 					onOk	: function() {
 						$.ajax({
 							url: href,
@@ -315,7 +279,7 @@
 		Wind.use('colorPicker',function() {
 			color_pick.each(function() {
 				$(this).colorPicker({
-					default_color : 'url("'+ GV.URL.IMAGE_RES +'/transparent.png")',		//写死
+					default_color : 'url("'+ GV.URL.IMAGE_RES +'/transparent.png")',
 					callback:function(color) {
 						var em = $(this).find('em'),
 							input = $(this).next('.J_hidden_color');
@@ -379,7 +343,7 @@
 
 			//点击全选框
 			check_all.change(function (e) {
-				var check_wrap = check_all.parents('.J_check_wrap'); //当前操作区域所有复选框的父标签（重用考虑）
+				var check_wrap = check_all.parents('.J_check_wrap');
 
 				if ($(this).attr('checked')) {
 					//全选状态
@@ -483,7 +447,7 @@
 	}
 
 	//代码复制
-	var copy_btn = $('a.J_copy_clipboard'); //复制按钮
+	var copy_btn = $('a.J_copy_clipboard');
 	if(copy_btn.length) {
 		Wind.use('dialog', 'textCopy', function() {
 			for(i=0, len=copy_btn.length; i<len; i++) {
@@ -594,7 +558,7 @@ function resultTip(options) {
 	pop.appendTo($('body')).fadeIn(function () {
 		pop.css({
 			marginLeft :  - pop.innerWidth() / 2
-		}); //水平居中
+		});
 	}).delay(1500).fadeOut(function () {
 		pop.remove();
 
@@ -606,18 +570,12 @@ function resultTip(options) {
 
 }
 
-//弹窗居中定位 非ie6 fixed定位
+//弹窗居中定位
 function popPos(wrap){
-	var ie6 = false,
-			pos = 'fixed',
+	var pos = 'fixed',
 			top,
 			win_height = $(window).height(),
 			wrap_height = wrap.outerHeight();
-
-	if($.browser.msie && $.browser.version < 7) {
-		ie6 = true;
-		pos = 'absolute';
-	}
 
 	if(win_height < wrap_height) {
 		top = 0;
@@ -627,7 +585,7 @@ function popPos(wrap){
 
 	wrap.css({
 		position : pos,
-		top : top + (ie6 ? $(document).scrollTop() : 0),
+		top : top,
 		left : ($(window).width() - wrap.innerWidth())/2
 	}).show();
 }
@@ -640,7 +598,7 @@ function avatarError(avatars){
 	avatars.each(function() {
 		this.onerror = function() {
 			this.onerror = null;
-			this.src = GV.URL.IMAGE_RES + '/face/face_' + $(this).data('type') + '.jpg';//替代头像
+			this.src = GV.URL.IMAGE_RES + '/face/face_' + $(this).data('type') + '.jpg';
 			this.setAttribute('alt','默认头像');
 
 			//隐藏恢复默认头像
@@ -652,14 +610,9 @@ function avatarError(avatars){
 
 //弹窗定位
 Wind.Util.popPos = function(wrap){
-	var ie6 = false,
-			top,
+	var top,
 			win_height = $(window).height(),
 			wrap_height = wrap.outerHeight();
-
-	if($.browser.msie && $.browser.version < 7) {
-		ie6 = true;
-	}
 
 	if(win_height < wrap_height) {
 		top = 0;
@@ -668,14 +621,14 @@ Wind.Util.popPos = function(wrap){
 	}
 
 	wrap.css({
-		top : top + (ie6 ? $(document).scrollTop() : 0),
+		top : top,
 		left : ($(window).width() - wrap.innerWidth())/2,
-		position : (ie6 ? 'absolute' : 'fixed')
+		position : 'fixed'
 	}).show();
 }
 
 $(function() {
-	if(! $.support.leadingWhitespace ) { return; }//ie6-8不支持高亮功能
+	if(! $.support.leadingWhitespace ) { return; }
 	var textarea = $('#J_design_temp_tpl');
 	if(!textarea.length) { return; }
 	textarea.attr('id','');
@@ -691,7 +644,6 @@ $(function() {
                 lineNumbers: true,
                 lineWrapping:true,
                 onChange:function(editor) {
-                	//同步textarea的值，CodeMirror绑定过submit同步，但这里没有用submit
                 	textarea.val(editor.getValue());
                 }
 			}
@@ -711,14 +663,14 @@ $(function() {
 	var tabframe_trigger = $('a.J_tabframe_trigger');
 	if(tabframe_trigger.length) {
 		try{
-			var _SUBMENU_CONFIG = parent.window.SUBMENU_CONFIG;		//导航数据
+			var _SUBMENU_CONFIG = parent.window.SUBMENU_CONFIG;
 
 			tabframe_trigger.on('click', function(e){
 				e.preventDefault();
 				var $this = $(this),
-					id = $this.data('id'),						//id
-					par = $this.data('parent'),					//父导航id
-					level = parseInt($this.data('level'));		//二级三级导航标识
+					id = $this.data('id'),
+					par = $this.data('parent'),
+					level = parseInt($this.data('level'));
 
 				parent.window.eachSubmenu(_SUBMENU_CONFIG, id, par, level, this.href);
 			});

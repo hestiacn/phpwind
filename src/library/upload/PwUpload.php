@@ -176,7 +176,7 @@ class PwUpload {
 		}
 		self::createFolder(dirname($filename));
 		if (function_exists("move_uploaded_file") && @move_uploaded_file($tmp_name, $filename)) {
-			@chmod($filename, 0777);
+			@chmod($filename, 0644);
 			return true;
 		}
 		if (self::copyFile($tmp_name, $filename)) {
@@ -194,13 +194,13 @@ class PwUpload {
 	 */
 	public static function copyFile($srcfile, $dstfile) {
 		if (@copy($srcfile, $dstfile)) {
-			@chmod($dstfile, 0777);
+			@chmod($dstfile, 0644);
 			return true;
 		}
 		if (is_readable($srcfile)) {
 			file_put_contents($dstfile, file_get_contents($srcfile));
 			if (file_exists($dstfile)) {
-				@chmod($dstfile, 0777);
+				@chmod($dstfile, 0644);
 				return true;
 			}
 		}
@@ -216,9 +216,9 @@ class PwUpload {
 		if (!is_dir($path)) {
 			self::createFolder(dirname($path));
 			@mkdir($path);
-			@chmod($path, 0777);
+			@chmod($path, 0755);
 			@fclose(@fopen($path . '/index.html', 'w'));
-			@chmod($path . '/index.html', 0777);
+			@chmod($path . '/index.html', 0644);
 		}
 	}
 

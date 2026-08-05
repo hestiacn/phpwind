@@ -57,10 +57,13 @@ class Pw {
 	 * @return string
 	 */
 	public static function encrypt($str, $key = '') {
-		$key || $key = Wekit::C('site', 'hash');
-		/* @var $security IWindSecurity */
-		$security = Wind::getComponent('security');
-		return base64_encode($security->encrypt($str, $key));
+	    $key || $key = Wekit::C('site', 'hash');
+	    $security = Wind::getComponent('security');
+	    if (!$security) {
+	        Wind::import('WIND:security.WindXxtea');
+	        $security = new WindXxtea();
+	    }
+	    return base64_encode($security->encrypt($str, $key));
 	}
 	
 	/**
@@ -71,10 +74,13 @@ class Pw {
 	 * @return string
 	 */
 	public static function decrypt($str, $key = '') {
-		$key || $key = Wekit::C('site', 'hash');
-		/* @var $security IWindSecurity */
-		$security = Wind::getComponent('security');
-		return $security->decrypt(base64_decode($str), $key);
+	    $key || $key = Wekit::C('site', 'hash');
+	    $security = Wind::getComponent('security');
+	    if (!$security) {
+	        Wind::import('WIND:security.WindXxtea');
+	        $security = new WindXxtea();
+	    }
+	    return $security->decrypt(base64_decode($str), $key);
 	}
 
 	/**

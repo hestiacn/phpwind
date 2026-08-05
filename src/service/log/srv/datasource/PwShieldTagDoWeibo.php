@@ -4,7 +4,7 @@ Wind::import('LIB:process.iPwGleanDoHookProcess');
 /**
  * @author xiaoxia.xu <xiaoxia.xuxx@aliyun-inc.com> Dec 3, 2012
  * @link http://www.phpwind.com
- * @copyright Copyright © 2003-2010 phpwind.com
+ * @copyright Copyright © 2003-2026 larawind.org
  * @license
  */
 class PwShieldTagDoWeibo extends iPwGleanDoHookProcess {

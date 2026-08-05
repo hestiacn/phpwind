@@ -92,7 +92,7 @@ class PwExtractZip {
 		if (!$zipPack || !is_file($zipPack)) return false;
 		$extractedData = array();
 		$target = rtrim($target, '/');
-		WindFolder::mkRecur($target, 0777);
+		WindFolder::mkRecur($target, 0755);
 		$this->fileHandle = fopen($zipPack, 'rb');
 		$filesize = sprintf('%u', filesize($zipPack));
 		$EofCentralDirData = $this->_findEOFCentralDirectoryRecord($filesize);
@@ -108,7 +108,7 @@ class PwExtractZip {
 			}
 			$centralDirectoryHeaderOffset += 46 + $centralDirectoryData['filenamelength'] + $centralDirectoryData['extrafieldlength'] + $centralDirectoryData['commentlength'];
 			if (substr($centralDirectoryData['filename'], -1) === '/') {
-				WindFolder::mkRecur($target . '/' . $centralDirectoryData['filename'], 0777);
+				WindFolder::mkRecur($target . '/' . $centralDirectoryData['filename'], 0755);
 				$extractedData['folder'][$i] = $centralDirectoryData['filename'];
 				continue;
 			} else {

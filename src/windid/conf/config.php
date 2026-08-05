@@ -5,6 +5,6 @@ return array(
 	'serverUrl' => 'http://www.p9.cn/windid',			//服务端访问地址. 如:http://www.phpwind.net
 	'clientId' => '1', 									//该客户端在WindID里的id
 	'clientKey' => '111222',							//通信密钥，请保持与WindID里的一致
-	'charset' => 'utf8',								//客户端使用的字符编码
+	'charset' => 'utf8mb4',								//客户端使用的字符编码
 );
 ?>

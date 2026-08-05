@@ -156,7 +156,7 @@
 	}
 
 	function create_flash(url, width, height, id) {
-	    if ($.browser.msie) {
+	    if (window.ActiveXObject || "ActiveXObject" in window) {
 	        return '<object classid="CLSID:D27CDB6E-AE6D-11cf-96B8-444553540000" id="' + id + '" width="' + width + '" height="' + height + '">\
 						<param name="src" value="' + url + '" />\
 						<param name="autostart" value="true" />\

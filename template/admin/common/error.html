@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="{@Wekit::V('lang')}">
+<head>
+    <template source='common.head' />
+    <!--# if ($referer && $refresh) { #-->
+    <meta http-equiv="refresh" content="2;url={$referer}">
+    <!--# } #-->
+    <style>
+        .btn {
+            width: auto !important;
+            padding: 10px 28px !important;
+            background: #2d6a9f !important;
+            font-size: 15px !important;
+            border: none !important;
+        }
+
+        .btn:hover {
+            background: #1a4a7a !important;
+            color: #ffffff !important;
+        }
+    </style>
+</head>
+<body>
+    <div class="wrap" role="main" aria-label="提示信息">
+        <div id="error_tips">
+            <h2>信息提示</h2>
+            <div class="error_cont">
+                <!--# if (is_array($message)) { #-->
+                <ul>
+                    <!--# foreach ($message as $value) {
+                        if (!WIND_DEBUG) {
+                            $value = str_replace(Wind::getRootPath(Wind::getAppName()), '~/', $value);
+                        }
+                    #-->
+                    <li>{$value}</li>
+                    <!--# } #-->
+                </ul>
+                <!--# } else { #-->
+                <ul>
+                    <li>{$message}</li>
+                </ul>
+                <!--# } #-->
+
+                <div class="error_return">
+                    <!--# if ($referer) { #-->
+                    <a href="{$referer}" class="btn">返回</a>
+                    <!--# } else { #-->
+                    <button type="button" class="btn" id="J_back_btn">返回</button>
+                    <script>
+                        document.getElementById('J_back_btn').addEventListener('click', function() {
+                            if (document.referrer) {
+                                location.href = document.referrer;
+                            } else {
+                                location.href = '/';
+                            }
+                        });
+                    </script>
+                    <!--# } #-->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <template source='common.footer' />
+</body>
+</html>

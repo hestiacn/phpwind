@@ -71,7 +71,7 @@ class PwConfig {
 	public function setConfigs($namespace, $array) {
 		if (empty($namespace) || empty($array) || !is_array($array)) return false;
 		foreach ($array as $key => $item) {
-			$this->setConfig($namespace, $key, $item['value'], $item['descrip']);
+			$this->setConfig($namespace, $key, $item['value'], $item['descrip'] ?? null);
 		}
 		return true;
 	}

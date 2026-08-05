@@ -5,7 +5,7 @@ Wind::import('WIND:viewer.AbstractWindTemplateCompiler');
  * 
  * 标签使用例子:
  * <code>
- * <component name="test" args="" tpl="template" /></code>
+ * <component name="test" args="" tpl="template"></code>
  * @author xiaoxiao <x_824@sina.com>
  * @copyright ©2003-2103 phpwind.com
  * @license http://www.windframework.com

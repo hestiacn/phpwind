@@ -4,7 +4,7 @@ Wind::import('WIND:viewer.AbstractWindTemplateCompiler');
  * 
  * 广告标签解析
  * <code>
- * <advertisement id="**" />
+ * <advertisement id="**">
  * </code>
  *
  * @author Zhu Dong <zhudong0808@gmail.com>

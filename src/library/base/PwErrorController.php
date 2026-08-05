@@ -19,8 +19,8 @@ class PwErrorController extends WindErrorHandler {
 	 */
 	public function beforeAction($handlerAdapter) {
 		parent::beforeAction($handlerAdapter);
-		$this->setOutput($this->error['referer'], 'referer');
-		$this->setOutput($this->error['refresh'], 'refresh');
+		$this->setOutput($this->error['referer'] ?? '', 'referer');
+		$this->setOutput($this->error['refresh'] ?? false, 'refresh');
 		isset($this->error['state']) && $this->state = $this->error['state'];
 		unset($this->error['referer'], $this->error['refresh'], $this->error['state']);
 	}
@@ -48,7 +48,7 @@ class PwErrorController extends WindErrorHandler {
 		if (!$this->getRequest()->getIsAjaxRequest()) {
 			$this->setLayout('TPL:common.layout_error');
 			$lang = Wind::getComponent('i18n');
-			Wekit::setGlobal(NEXT_VERSION, 'version');
+			Wekit::setGlobal(array('version' => NEXT_VERSION));
 			Wekit::setGlobal(array('title' => strtr($lang->getMessage('SEO:' . $this->state . '.page.title'), array('{sitename}' => Wekit::C('site', 'info.name')))), 'seo');
 		}
 	}

@@ -153,7 +153,7 @@ $('a.J_fresh_del').on('click', function(e){
 				textarea = $this.parents('.J_feed_list').find('textarea');
 
 		textarea.focus().val('@'+ user +'：');
-		if(!$.browser.msie) {
+		if(!(window.ActiveXObject || "ActiveXObject" in window)) {
 			//chrome 光标定位最后
 			textarea[0].setSelectionRange(100,100);
 		}

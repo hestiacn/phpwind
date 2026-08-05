@@ -2,7 +2,7 @@
 /**
  * @author Shi Long <long.shi@alibaba-inc.com>
  * @link http://www.phpwind.com
- * @copyright Copyright &copy; 2003-2010 phpwind.com
+ * @copyright Copyright &copy; 2003-2026 larawind.org
  * @license
  */
 return array(

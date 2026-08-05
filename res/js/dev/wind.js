@@ -1,4 +1,4 @@
- /*!
+/*!
  * HeadJS     The only script in your <HEAD>    
  * Author     Tero Piirainen  (tipiirai)
  * Maintainer Robert Hoffmann (itechnology)
@@ -613,31 +613,6 @@
 
     }, 300);
 
-    // browser type & version
-    var ua = navigator.userAgent.toLowerCase();
-
-    ua = /(webkit)[ \/]([\w.]+)/.exec( ua ) ||
-        /(opera)(?:.*version)?[ \/]([\w.]+)/.exec( ua ) ||
-        /(msie) ([\w.]+)/.exec( ua ) ||
-        !/compatible/.test( ua ) && /(mozilla)(?:.*? rv:([\w.]+))?/.exec( ua ) || [];
-
-
-    if (ua[1] == 'msie') {
-        ua[1] = 'ie';
-        ua[2] = document.documentMode || ua[2];
-    }
-
-    api.browser = { version: ua[2] };
-    api.browser[ua[1]] = true;
-
-    // IE specific
-    if (api.browser.ie) {
-        // HTML5 support
-        each("abbr|article|aside|audio|canvas|details|figcaption|figure|footer|header|hgroup|mark|meter|nav|output|progress|section|summary|time|video".split("|"), function(el) {
-            doc.createElement(el);
-        });
-    }
-
 })(window);
 
 /*********Wind JS*********/
@@ -666,23 +641,23 @@ if(!window.console) {
 *解决ie6下不支持背景缓存
 */
 Wind.ready(function() {
-	if (!+'\v1' && !('maxHeight' in document.body.style)) {
-		try{
-			document.execCommand("BackgroundImageCache", false, true);
-		}catch(e){}
-	}
+    if (!+'\v1' && !('maxHeight' in document.body.style)) {
+        try{
+            document.execCommand("BackgroundImageCache", false, true);
+        }catch(e){}
+    }
 });
 
 /*
 *wind core
 */
 (function(win) {
-	var root = win.GV.JS_ROOT || location.origin + '/js/dev/', //在wind.js加载之前定义GV.JS_ROOT
-		ver = win.GV.JS_VERSION.replace(/(\s)/g, '_') || '9.0',
-		//定义常用JS组件别名，使用别名加载
-		alias = {
+    var root = win.GV.JS_ROOT || location.origin + '/js/dev/', //在wind.js加载之前定义GV.JS_ROOT
+        ver = win.GV.JS_VERSION.replace(/(\s)/g, '_') || '9.0',
+        //定义常用JS组件别名，使用别名加载
+        alias = {
             datePicker         : 'ui_libs/datePicker/datePicker',
-	    	dialog             : 'ui_libs/dialog/dialog',
+            dialog             : 'ui_libs/dialog/dialog',
             dragSort           : 'ui_libs/dragSort/dragSort',
             chosen             : 'ui_libs/chosen/chosen',
             colorPicker        : 'ui_libs/colorPicker/colorPicker',
@@ -717,37 +692,37 @@ Wind.ready(function() {
             uploadPreview     : 'util_libs/uploadPreview',
             validate          : 'util_libs/validate',
 
-			//windeditor
-			windeditor		  : 'windeditor/windeditor',
+            //windeditor
+            windeditor        : 'windeditor/windeditor',
 
-			//native js util plugs
-			swfupload         : 'util_libs/swfupload/swfupload'
-		},
-		alias_css = {
-			colorPicker	: 'ui_libs/colorPicker/style',
-			datePicker	: 'ui_libs/datePicker/style',
-			chosen		: 'ui_libs/chosen/chosen'
-		};
+            //native js util plugs
+            swfupload         : 'util_libs/swfupload/swfupload'
+        },
+        alias_css = {
+            colorPicker : 'ui_libs/colorPicker/style',
+            datePicker  : 'ui_libs/datePicker/style',
+            chosen      : 'ui_libs/chosen/chosen'
+        };
 
-	//add suffix and version
-	for(var i in alias) {
-		if (alias.hasOwnProperty(i)) {
-			alias[i] = root + alias[i] +'.js?v=' + ver;
-		}
-	}
+    //add suffix and version
+    for(var i in alias) {
+        if (alias.hasOwnProperty(i)) {
+            alias[i] = root + alias[i] +'.js?v=' + ver;
+        }
+    }
 
-	for(var i in alias_css) {
-		if (alias_css.hasOwnProperty(i)) {
-			alias_css[i] = root + alias_css[i] +'.css?v=' + ver;
-		}
-	}
+    for(var i in alias_css) {
+        if (alias_css.hasOwnProperty(i)) {
+            alias_css[i] = root + alias_css[i] +'.css?v=' + ver;
+        }
+    }
 
-	//css loader
-	win.Wind = win.Wind || {};
+    //css loader
+    win.Wind = win.Wind || {};
     //!TODO old webkit and old firefox does not support
-	Wind.css = function(alias/*alias or path*/,callback) {
-		var url = alias_css[alias] ? alias_css[alias] : alias
-		var link = document.createElement('link');
+    Wind.css = function(alias/*alias or path*/,callback) {
+        var url = alias_css[alias] ? alias_css[alias] : alias
+        var link = document.createElement('link');
         link.rel = 'stylesheet';
         link.href = url;
         link.onload = link.onreadystatechange = function() {//chrome link无onload事件
@@ -758,18 +733,18 @@ Wind.ready(function() {
             }
         }
         document.getElementsByTagName('head')[0].appendChild(link);
-	};
+    };
 
-	//Using the alias to load the script file
-	Wind.use = function() {
-		var args = arguments,len = args.length;
+    //Using the alias to load the script file
+    Wind.use = function() {
+        var args = arguments,len = args.length;
         for( var i = 0;i < len;i++ ) {
-        	if(typeof args[i] === 'string' && alias[args[i]]) {
-        		args[i] = alias[args[i]];
-        	}
+            if(typeof args[i] === 'string' && alias[args[i]]) {
+                args[i] = alias[args[i]];
+            }
         }
-		Wind.js.apply(null,args);
-	};
+        Wind.js.apply(null,args);
+    };
 
     //Wind javascript template (author: John Resig http://ejohn.org/blog/javascript-micro-templating/)
     var cache = {};
@@ -783,4 +758,3 @@ Wind.ready(function() {
     //Wind全局功能函数命名空间
     Wind.Util = {}
 })(window);
-

@@ -391,8 +391,8 @@ abstract class XML
             return '<' . $pre . 'ECDSAKeyValue xmlns' . $post . '="http://www.w3.org/2001/04/xmldsig-more#">' . "\r\n" .
                    self::encodeXMLParameters($curve, $pre, $options) . "\r\n" .
                    '<' . $pre . 'PublicKey>' . "\r\n" .
-                   '<' . $pre . 'X Value="' . $publicKey[0] . '" />' . "\r\n" .
-                   '<' . $pre . 'Y Value="' . $publicKey[1] . '" />' . "\r\n" .
+                   '<' . $pre . 'X Value="' . $publicKey[0] . '">' . "\r\n" .
+                   '<' . $pre . 'Y Value="' . $publicKey[1] . '">' . "\r\n" .
                    '</' . $pre . 'PublicKey>' . "\r\n" .
                    '</' . $pre . 'ECDSAKeyValue>';
         }
@@ -418,7 +418,7 @@ abstract class XML
         $result = self::encodeParameters($curve, true, $options);
 
         if (isset($result['namedCurve'])) {
-            $namedCurve = '<' . $pre . 'NamedCurve URI="urn:oid:' . self::$curveOIDs[$result['namedCurve']] . '" />';
+            $namedCurve = '<' . $pre . 'NamedCurve URI="urn:oid:' . self::$curveOIDs[$result['namedCurve']] . '">';
             return self::$rfc4050 ?
                 '<DomainParameters>' . str_replace('URI', 'URN', $namedCurve) . '</DomainParameters>' :
                 $namedCurve;

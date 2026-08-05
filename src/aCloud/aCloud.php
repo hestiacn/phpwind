@@ -33,8 +33,9 @@ class ACloudRouter {
 class ACloudInit {
 	public static function execute() {
 		$_extrasService = ACloudSysCoreCommon::loadSystemClass ( 'extras', 'config.service' );
+		$siteurl = ACloudSysCoreDefine::ACLOUD_APPLY_SITEURL ?: $_extrasService->getExtra('ac_apply_siteurl') ?: (isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on' ? "https" : "http") . "://" . $_SERVER['HTTP_HOST'];
 		ACloudSysCoreCommon::setGlobal ( 'g_ips', explode ( "|", ACloudSysCoreDefine::ACLOUD_APPLY_IPS ) );
-		ACloudSysCoreCommon::setGlobal ( 'g_siteurl', ACloudSysCoreDefine::ACLOUD_APPLY_SITEURL ? ACloudSysCoreDefine::ACLOUD_APPLY_SITEURL : $_extrasService->getExtra ( 'ac_apply_siteurl' ) );
+		ACloudSysCoreCommon::setGlobal ( 'g_siteurl', $siteurl );  // 使用 $siteurl 变量
 		ACloudSysCoreCommon::setGlobal ( 'g_charset', ACloudSysCoreDefine::ACLOUD_APPLY_CHARSET ? ACloudSysCoreDefine::ACLOUD_APPLY_CHARSET : $_extrasService->getExtra ( 'ac_apply_charset' ) );
 	}
 }

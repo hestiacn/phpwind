@@ -50,15 +50,15 @@ class PwApplicationUpload {
 		}
 		WindFolder::mkRecur(dirname($filename));
 		if (function_exists("move_uploaded_file") && @move_uploaded_file($tmp_name, $filename)) {
-			@chmod($filename, 0777);
+			@chmod($filename, 0644);
 			return true;
 		} elseif (@copy($tmp_name, $filename)) {
-			@chmod($filename, 0777);
+			@chmod($filename, 0644);
 			return true;
 		} elseif (is_readable($tmp_name)) {
 			file_put_contents($filename, file_get_contents($tmp_name));
 			if (file_exists($filename)) {
-				@chmod($filename, 0777);
+				@chmod($filename, 0644);
 				return true;
 			}
 		}

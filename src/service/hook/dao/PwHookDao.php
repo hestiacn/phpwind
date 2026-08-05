@@ -43,12 +43,12 @@ class PwHookDao extends PwBaseDao {
 	public function batchAdd($fields) {
 		foreach ($fields as $key => $value) {
 			$_tmp = array();
-			$_tmp['name'] = $value['name'];
-			$_tmp['app_name'] = $value['app_name'];
-			$_tmp['app_id'] = $value['app_id'];
-			$_tmp['created_time'] = intval($value['created_time']);
-			$_tmp['modified_time'] = intval($value['modified_time']);
-			$_tmp['document'] = $value['document'];
+			$_tmp['name'] = $value['name'] ?? '';
+			$_tmp['app_name'] = $value['app_name'] ?? '';
+			$_tmp['app_id'] = $value['app_id'] ?? '';
+			$_tmp['created_time'] = intval($value['created_time'] ?? time());
+			$_tmp['modified_time'] = intval($value['modified_time'] ?? time());
+			$_tmp['document'] = $value['document'] ?? '';
 			$fields[$key] = $_tmp;
 		}
 		$sql = $this->_bindSql(

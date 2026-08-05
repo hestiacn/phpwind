@@ -15,6 +15,13 @@ class PwConfigBo {
 
 	protected $_re;
 	
+	/**
+	 * 动态配置存储
+	 * PHP 8.5: 声明动态属性以避免 E_DEPRECATED
+	 * @var array
+	 */
+	protected $_configs = [];
+
 	public function __construct($re) {
 		$this->_re = $re;
 	}
@@ -29,7 +36,8 @@ class PwConfigBo {
 	public function sets($config) {
 		if (!$config) return null;
 		foreach ($config as $key => $value) {
-			$this->$key = new PwConfigIniBo($value);
+			// PHP 8.5: 使用数组存储动态属性，而非直接赋值
+			$this->_configs[$key] = new PwConfigIniBo($value);
 		}
 	}
 
@@ -38,7 +46,7 @@ class PwConfigBo {
 	}
 
 	public function reload($name) {
-		$this->$name = $this->get($name);
+		$this->_configs[$name] = $this->get($name);
 	}
 
 	public function getConfig($namespace) {
@@ -73,10 +81,33 @@ class PwConfigBo {
 		return $this->_getService()->deleteConfigByName($namespace, $name);
 	}
 
+	/**
+	 * PHP 8.5: 通过 __get 魔术方法访问配置
+	 */
 	public function __get($name) {
+		// 先从缓存数组中获取
+		if (isset($this->_configs[$name])) {
+			return $this->_configs[$name];
+		}
+		
+		// 缓存中没有则从数据库加载
 		$config = $this->get($name);
-		$this->$name = $config;
+		$this->_configs[$name] = $config;
 		return $config;
+	}
+
+	/**
+	 * PHP 8.5: 支持 __set 魔术方法
+	 */
+	public function __set($name, $value) {
+		$this->_configs[$name] = $value;
+	}
+
+	/**
+	 * PHP 8.5: 支持 __isset 魔术方法
+	 */
+	public function __isset($name) {
+		return isset($this->_configs[$name]);
 	}
 
 	private function _getService() {

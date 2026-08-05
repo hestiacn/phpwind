@@ -91,7 +91,7 @@ class PwGlobalFilter extends PwBaseFilter {
 		}
 		
 		// SEO settings
-		Wekit::setGlobal(NEXT_VERSION . ' ' . NEXT_RELEASE, 'version');
+		Wekit::setGlobal(array('version' => NEXT_VERSION . ' ' . NEXT_RELEASE), 'version');
 		$seo = Wekit::V('seo');
 		Wekit::setGlobal($seo ? $seo->getData() : array('title' => Wekit::C('site', 'info.name')), 'seo');
 		

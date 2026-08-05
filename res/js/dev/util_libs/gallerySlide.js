@@ -227,7 +227,7 @@
 				win_height = win.height(),
 				wrap_height = gallery_pop.outerHeight();
 
-			if ($.browser.msie && $.browser.version < 7) {
+			if ((window.ActiveXObject || "ActiveXObject" in window) && $.browser.version < 7) {
 				ie6 = true;
 			}
 

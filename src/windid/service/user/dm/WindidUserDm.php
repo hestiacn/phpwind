@@ -240,8 +240,8 @@ class WindidUserDm extends PwBaseDm {
 	}
 	
 	/* (non-PHPdoc)
-	 * @see PwBaseDm::beforeAdd()
-	 */
+	* @see PwBaseDm::beforeAdd()
+	*/
 	protected function _beforeAdd() {
 		Wind::import("WSRV:user.validator.WindidUserValidator");
 		(($result = WindidUserValidator::checkName($this->_data['username'])) === true) &&
@@ -249,16 +249,16 @@ class WindidUserDm extends PwBaseDm {
 			(($result = WindidUserValidator::checkPassword($this->_data['password'])) === true);
 		if ($result !== true) return $result;
 		$this->_data['salt'] = WindUtility::generateRandStr(6);
-		$this->_data['password'] = WindidUtility::buildPassword($this->_data['password'], $this->_data['salt']);
+		$this->_data['password'] = WindidUtility::buildPassword($this->_data['password'], $this->_data['salt'], true);
 		if (isset($this->_data['question']) && isset($this->_data['answer'])){
 			$this->_data['safecv'] = $this->_data['question'] ? substr(md5($this->_data['question'] . $this->_data['answer']), 8, 8) : '';
 		}
 		return true;
 	}
-	
+
 	/* (non-PHPdoc)
-	 * @see PwBaseDm::beforeUpdate()
-	 */
+	* @see PwBaseDm::beforeUpdate()
+	*/
 	protected function _beforeUpdate() {
 		Wind::import("WSRV:user.validator.WindidUserValidator");
 		if (!$this->uid) return new WindidError(WindidError::FAIL);
@@ -276,7 +276,7 @@ class WindidUserDm extends PwBaseDm {
 		}
 		if (isset($this->_data['password'])) {
 			$this->_data['salt'] = WindUtility::generateRandStr(6);
-			$this->_data['password'] = WindidUtility::buildPassword($this->_data['password'], $this->_data['salt']);
+			$this->_data['password'] = WindidUtility::buildPassword($this->_data['password'], $this->_data['salt'], true);
 		}
 		if (isset($this->_data['question']) && isset($this->_data['answer'])){
 			$this->_data['safecv'] = $this->_data['question'] ? substr(md5($this->_data['question'] . $this->_data['answer']), 8, 8) : '';

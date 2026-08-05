@@ -173,7 +173,7 @@ class WindSocketFtp extends AbstractWindFtp {
 	 * @see AbstractWindFtp::mkdir()
 	 */
 	public function mkdir($dir) {
-		$base777 = base_convert(0777, 10, 8);
+		$base777 = base_convert(0755, 10, 8);
 		$result = $this->sendcmd('MKD', $dir);
 		return $this->sendcmd('SITE CHMOD', "$base777 $dir");
 	}

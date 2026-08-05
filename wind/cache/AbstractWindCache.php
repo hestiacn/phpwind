@@ -130,7 +130,7 @@ abstract class AbstractWindCache extends WindModule {
 	 * @return boolean
 	 * @throws WindCacheException 缓存失败时抛出异常
 	 */
-	public function set($key, $value, $expires = 0, IWindCacheDependency $dependency = null) {
+	public function set($key, $value, $expires = 0, ?IWindCacheDependency $dependency = null) {
 		try {
 			$expires = $expires ? $expires : $this->getExpire();
 			$data = $this->buildData($value, $expires, $dependency);
@@ -152,7 +152,7 @@ abstract class AbstractWindCache extends WindModule {
 	 * @param IWindCacheDependency $denpendency 缓存依赖
 	 * @return boolean 成功时返回 TRUE， 或者在失败时返回 FALSE. 如果这个key已经存在返回FALSE。
 	 */
-	public function add($key, $value, $expires = 0, IWindCacheDependency $dependency = null) {
+	public function add($key, $value, $expires = 0, ?IWindCacheDependency $dependency = null) {
 		try {
 			$key = $this->buildSecurityKey($key);
 			$data = $this->getValue($key);
@@ -266,7 +266,7 @@ abstract class AbstractWindCache extends WindModule {
 	 * @param IWindCacheDependency $denpendency 缓存依赖
 	 * @return array
 	 */
-	protected function buildData($value, $expires = 0, IWindCacheDependency $dependency = null) {
+	protected function buildData($value, $expires = 0, ?IWindCacheDependency $dependency = null) {
 		$data = array(
 			self::DATA => $value, 
 			self::EXPIRE => $expires, 

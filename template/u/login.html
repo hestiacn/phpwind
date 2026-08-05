@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="{@Wekit::V('lang')}">
+<head>
+    <meta charset="{@Wekit::V('charset')}">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>登录 - <?php echo Wekit::C('site', 'info.name') ?? 'PHPWind'; ?></title>
+    
+    <!-- 核心 CSS -->
+    <link href="/themes/site/default/css/dev/core.css?v=<?php echo NEXT_RELEASE; ?>" rel="stylesheet" />
+    <link href="/themes/site/default/css/dev/register.css?v=<?php echo NEXT_RELEASE; ?>" rel="stylesheet" />
+    <link href="/themes/site/default/css/dev/style.css?v=<?php echo NEXT_RELEASE; ?>" rel="stylesheet" />
+</head>
+<body>
+    <!-- 页面容器 -->
+    <div class="wrap">
+        
+        <!-- ===== 头部 ===== -->
+        <header class="header">
+            <div class="header_inner">
+                <h1 class="logo">
+                    <a href="<?php echo WindUrlHelper::createUrl('bbs/index/run'); ?>">
+                        <img src="/res/images/logo.png" alt="<?php echo Wekit::C('site', 'info.name') ?? 'PHPWind'; ?>" />
+                    </a>
+                </h1>
+                <nav class="nav">
+                    <ul>
+                        <li><a href="<?php echo WindUrlHelper::createUrl('bbs/index/run'); ?>">首页</a></li>
+                        <li class="current"><a href="<?php echo WindUrlHelper::createUrl('u/login/run'); ?>">登录</a></li>
+                        <li><a href="<?php echo WindUrlHelper::createUrl('u/register/run'); ?>">注册</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </header>
+        
+        <!-- ===== 主内容区 ===== -->
+        <div class="main_wrap">
+            
+            <!-- ===== 登录注册容器 ===== -->
+            <main class="box_wrap register cc">
+                
+                <?php
+                $errMsg = $url ? '登录' : '登录';
+                if (($_GET['_type'] ?? 0) == 2) {
+                    $errMsg = '为保证帐户安全，请重新登录';
+                }
+                ?>
+                
+                <h2 class="reg_head"><?php echo $errMsg; ?></h2>
+                
+                <div class="reg_cont_wrap">
+                    
+                    <!-- 登录表单 -->
+                    <div class="reg_cont">
+                        <form id="J_u_login_form" action="<?php echo WindUrlHelper::createUrl('u/login/dorun'); ?>" method="post" autocomplete="off">
+                            
+                            <div class="reg_form">
+                                
+                                <?php if ($url): ?>
+                                <div class="tips">
+                                    <span class="tips_icon">请登录后再继续浏览</span>
+                                </div>
+                                <?php endif; ?>
+                                
+                                <!-- 用户名 -->
+                                <div class="form_group">
+                                    <label for="J_u_login_username">帐号：</label>
+                                    <input id="J_u_login_username" data-id="username" name="username" type="text" class="input length_4" aria-required="true" placeholder="请输入用户名/邮箱" autofocus />
+                                    <span id="J_u_login_tip_username" role="tooltip" aria-hidden="true"></span>
+                                </div>
+                                
+                                <!-- 密码 -->
+                                <div class="form_group">
+                                    <label for="J_u_login_password">密码：</label>
+                                    <input id="J_u_login_password" data-id="password" name="password" type="password" aria-required="true" class="input length_4" placeholder="请输入密码" />
+                                    <span id="J_u_login_tip_password" role="tooltip" aria-hidden="true"></span>
+                                </div>
+                                
+                                <!-- 安全问题（动态加载） -->
+                                <div id="J_login_qa" style="display:none;"></div>
+                                
+                                <!-- 验证码 -->
+                                <?php if ($verify): ?>
+                                <div class="form_group form_group_captcha">
+                                    <label for="J_login_code">验证码：</label>
+                                    <div>
+                                        <input id="J_login_code" name="code" type="text" class="input length_4" placeholder="请输入验证码" />
+                                        <div id="J_verify_code"></div>
+                                        <a href="javascript:;" id="J_verify_update_a" class="captcha_refresh">换一张</a>
+                                    </div>
+                                    <span id="J_u_login_tip_code" role="tooltip" aria-hidden="true"></span>
+                                </div>
+                                <?php endif; ?>
+                                
+                                <!-- 自动登录 & 找回密码 -->
+                                <div class="form_group form_group_actions">
+                                    <label class="checkbox_label">
+                                        <input name="rememberme" value="31536000" type="checkbox" class="checkbox" id="cktime" />
+                                        <span>自动登录</span>
+                                    </label>
+                                    <a rel="nofollow" href="<?php echo WindUrlHelper::createUrl('u/findPwd/run'); ?>" class="forgot_pwd">找回密码</a>
+                                </div>
+                                
+                                <!-- 提交按钮 -->
+                                <div class="form_group form_group_submit">
+                                    <button class="btn btn_big btn_submit" type="submit">登录</button>
+                                    <input type="hidden" name="backurl" value="<?php echo $url ?? ''; ?>" />
+                                    <input type="hidden" name="invite" value="<?php echo $invite ?? ''; ?>" />
+                                </div>
+                                
+                            </div>
+                        </form>
+                    </div>
+                    
+                </div>
+                
+                <!-- 右侧注册引导 -->
+                <aside class="reg_side">
+                    <div class="reg_side_cont">
+                        <p class="mb10">还没有帐号？</p>
+                        <p class="mb20">
+                            <a rel="nofollow" href="<?php echo WindUrlHelper::createUrl('u/register/run') . ($invite ? '?invite=' . $invite : ''); ?>" class="btn btn_big">免费注册</a>
+                        </p>
+                        <?php /* Hook 位置，可扩展 */ ?>
+                    </div>
+                </aside>
+                
+            </main>
+        </div>
+        
+        <!-- ===== 底部 ===== -->
+        <footer class="footer">
+            <div class="footer_inner">
+                <p>&copy; 2003 - <?php echo gmdate('Y',time());?> <a href="http://www.larawind.org" target="_blank">larawind</a></p>
+                <p>Powered by <a href="http://www.phpwind.com" target="_blank">phpwind <?php echo NEXT_VERSION; ?></a></p>
+            </div>
+        </footer>
+        
+    </div>
+    
+    <!-- ===== JavaScript ===== -->
+    <script>
+    var GV = {
+        JS_ROOT: '<?php echo PUBLIC_RES; ?>/js/dev/',
+        JS_VERSION: '<?php echo NEXT_RELEASE; ?>'
+    };
+    </script>
+    <script src="<?php echo PUBLIC_RES; ?>/js/dev/jquery.js?v=<?php echo NEXT_RELEASE; ?>"></script>
+    <script src="<?php echo PUBLIC_RES; ?>/js/dev/wind.js?v=<?php echo NEXT_RELEASE; ?>"></script>
+    
+    <script>
+    Wind.use('jquery', 'global', 'validate', 'ajaxForm', function() {
+        
+        var focus_tips = {
+            username: '<?php echo $loginWay ?? "请输入用户名/邮箱"; ?>',
+            password: '',
+            answer: '',
+            myquestion: '',
+            code: ''
+        };
+        
+        var login_qa = $('#J_login_qa');
+        var $qa_html = $(
+            '<div class="form_group" id="J_qa_wrap">' +
+            '   <label for="J_login_question">安全问题</label>' +
+            '   <select id="J_login_question" name="question" class="select_4"></select>' +
+            '</div>' +
+            '<div class="form_group">' +
+            '   <label for="J_login_answer">您的答案</label>' +
+            '   <input id="J_login_answer" name="answer" type="text" class="input length_4" placeholder="请输入安全问题答案" />' +
+            '   <span id="J_u_login_tip_answer" role="tooltip" aria-hidden="true"></span>' +
+            '</div>'
+        );
+        
+        var _statu = '';
+        var login_tip_username = $('#J_u_login_tip_username');
+        var u_login_form = $('#J_u_login_form');
+        var u_login_username = $('#J_u_login_username');
+        
+        // 验证码刷新
+        $(document).on('click', '#J_verify_update_a', function(e) {
+            e.preventDefault();
+            $('#J_verify_code').html('<img src="<?php echo WindUrlHelper::createUrl('verify/index/show'); ?>" onclick="this.src=this.src+\'&\'+Math.random()" />');
+        });
+        <?php if ($verify): ?>
+        $('#J_verify_update_a').click();
+        <?php endif; ?>
+        
+        u_login_form.validate({
+            errorPlacement: function(error, element) {
+                $('#J_u_login_tip_' + element[0].name).html(error);
+            },
+            errorElement: 'span',
+            errorClass: 'tips_icon_error',
+            validClass: 'tips_icon_success',
+            onkeyup: false,
+            focusInvalid: false,
+            rules: {
+                username: {
+                    required: true,
+                    remote: {
+                        url: '<?php echo WindUrlHelper::createUrl('u/login/checkname'); ?>',
+                        dataType: 'json',
+                        type: 'post',
+                        data: {
+                            username: function() {
+                                return u_login_username.val();
+                            }
+                        },
+                        complete: function(jqXHR, textStatus) {
+                            if (textStatus !== 'success') return false;
+                            var data = $.parseJSON(jqXHR.responseText);
+                            if (data.state === 'success') {
+                                if (data.message.safeCheck) {
+                                    var q_arr = [];
+                                    $.each(data.message.safeCheck, function(i, o) {
+                                        q_arr.push('<option value="' + i + '">' + o + '</option>');
+                                    });
+                                    $qa_html.find('#J_login_question').html(q_arr.join(''));
+                                    login_qa.html($qa_html).show();
+                                    _statu = data.message._statu;
+                                } else {
+                                    login_qa.html('');
+                                }
+                                login_tip_username.html('<span class="tips_icon_success"><span>');
+                            } else {
+                                login_tip_username.html('<span class="tips_icon_error"><span>' + data.message);
+                            }
+                        }
+                    }
+                },
+                password: {
+                    required: true
+                },
+                question: {
+                    required: true
+                },
+                answer: {
+                    required: true,
+                    remote: {
+                        url: '<?php echo WindUrlHelper::createUrl('u/login/checkquestion'); ?>',
+                        dataType: 'json',
+                        type: 'post',
+                        ignoreRepeat: true,
+                        data: {
+                            question: function() {
+                                return $('#J_login_myquestion').length ? 
+                                    $('#J_login_myquestion').val() : 
+                                    $('#J_login_question').val();
+                            },
+                            answer: function() {
+                                return $('#J_login_answer').val();
+                            },
+                            _statu: function() {
+                                return _statu;
+                            }
+                        }
+                    }
+                }
+            },
+            highlight: false,
+            unhighlight: function(element, errorClass, validClass) {
+                if (element.name === 'password') {
+                    $('#J_u_login_tip_password').html('');
+                    return;
+                }
+            },
+            onfocusin: function(element) {
+                var name = element.name;
+                $(element).closest('.form_group').addClass('current');
+                $('#J_u_login_tip_' + name).html('<span class="reg_tips">' + (focus_tips[name] || '') + '</span>');
+            },
+            onfocusout: function(element) {
+                $(element).closest('.form_group').removeClass('current');
+                if (element.name === 'username') {
+                    this.element(element);
+                }
+            },
+            messages: {
+                username: {
+                    required: '帐号不能为空'
+                },
+                password: {
+                    required: '密码不能为空'
+                },
+                code: {
+                    required: '验证码不能为空'
+                },
+                answer: {
+                    required: '问题答案不能为空'
+                }
+            },
+            submitHandler: function(form) {
+                var btn = $(form).find('button:submit');
+                
+                $(form).ajaxSubmit({
+                    dataType: 'json',
+                    beforeSubmit: function() {
+                        Wind.Util.ajaxBtnDisable(btn);
+                    },
+                    success: function(data) {
+                        if (data.state === 'success') {
+                            if (data.message && data.message.check && data.message.check.url) {
+                                var checkUrl = data.message.check.url.replace(/&amp;/gm, '&');
+                                $.post(checkUrl, function(html) {
+                                    Wind.use('dialog', function() {
+                                        Wind.Util.ajaxBtnEnable(btn);
+                                        Wind.dialog.html(html, {
+                                            id: 'J_login_question_wrap',
+                                            isDrag: true,
+                                            isMask: false,
+                                            onClose: function() {
+                                                u_login_username.focus();
+                                            },
+                                            callback: function() {
+                                                $('#J_login_question_wrap input:text:visible:first').focus();
+                                            }
+                                        });
+                                    });
+                                }, 'html');
+                            } else {
+                                window.location.href = decodeURIComponent(data.referer || '<?php echo WindUrlHelper::createUrl("bbs/index/run"); ?>');
+                            }
+                        } else {
+                            $('#J_verify_update_a').click();
+                            Wind.Util.ajaxBtnEnable(btn);
+                            
+                            if (data.message && /答案/.test(data.message)) {
+                                $('#J_u_login_tip_answer').html('<span class="tips_icon_error">' + data.message + '</span>');
+                            } else {
+                                Wind.Util.resultTip({
+                                    elem: btn,
+                                    error: true,
+                                    msg: data.message || '登录失败，请重试',
+                                    follow: true
+                                });
+                            }
+                        }
+                    }
+                });
+            }
+        });
+        
+        // 安全问题：自定义问题
+        u_login_form.on('change', '#J_login_question', function() {
+            if ($(this).val() === '-4') {
+                $('#J_qa_wrap').after(
+                    '<div id="J_myquestion_wrap" class="form_group">' +
+                    '   <label for="J_login_myquestion">自定义问题</label>' +
+                    '   <input id="J_login_myquestion" type="text" name="myquestion" class="input length_4" placeholder="请输入自定义安全问题" />' +
+                    '   <span id="J_u_login_tip_myquestion" role="tooltip"></span>' +
+                    '</div>'
+                );
+            } else {
+                $('#J_myquestion_wrap').remove();
+            }
+        });
+        
+        // 自动聚焦
+        u_login_form.find('input.input:visible:first').focus();
+        
+    });
+    </script>
+</body>
+</html>

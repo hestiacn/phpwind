@@ -51,17 +51,17 @@ class PwDesignModuleBo {
 		unset($property['titlenum'],$property['desnum'],$property['timefmt'],$property['isblank'],$property['compid'],$property['limit']);
 		return $property;
 	}
-	public function getView() {
-		$view = array();
-		$property = $this->getProperty();
-		$view['titlenum'] = (int)$property['titlenum'];
-		$view['desnum'] = (int)$property['desnum'];
-		$view['timefmt'] = $property['timefmt'];
-		$view['isblank'] = $property['isblank'];
-		$view['compid'] = (int)$property['compid'];
-		$view['limit'] = (int)$property['limit'];
-		return $view;
-	}
+    public function getView() {
+        $view = array();
+        $property = $this->getProperty();
+        $view['titlenum'] = (int)($property['titlenum'] ?? 0);
+        $view['desnum'] = (int)($property['desnum'] ?? 0);
+        $view['timefmt'] = $property['timefmt'] ?? '';
+        $view['isblank'] = $property['isblank'] ?? 0;
+        $view['compid'] = (int)($property['compid'] ?? 0);
+        $view['limit'] = (int)($property['limit'] ?? 0);
+        return $view;
+    }
 	
 	public function getCache() {
 		return  unserialize($this->_module['module_cache']);

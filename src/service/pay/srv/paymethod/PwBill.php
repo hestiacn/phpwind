@@ -63,7 +63,7 @@ class PwBill extends PwPayAbstract {
 			if (strlen($value) > 0) {
 				$arg .= "$key=$value&";
 				$url .= "$key=".urlencode($value)."&";
-				//$inputMsg .= "<input type=\"hidden\" name=\"$key\" value=\"$value\" />";
+				//$inputMsg .= "<input type=\"hidden\" name=\"$key\" value=\"$value\">";
 			}
 		}
 		$url .= 'signMsg=' . strtoupper(md5($arg . 'key='. $this->bill_key));

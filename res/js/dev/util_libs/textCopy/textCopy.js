@@ -42,7 +42,7 @@
 			appendelem = (options.appendelem ? options.appendelem : undefined),		//添加容器
 			addedstyle = (options.addedstyle ? options.addedstyle : undefined);		//手动修改样式
 		
-		if($.browser.msie) {
+		if(window.ActiveXObject || "ActiveXObject" in window) {
 			//ie复制
 			
 			//点击复制按钮

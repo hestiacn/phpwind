@@ -15,7 +15,8 @@ class AdminUserBo {
 	public $username;
 	public $gid;
 	public $ip;
-
+	public $info;
+	
 	public function __construct($user) {
 		$this->info = $user;
 		if ($this->info) {

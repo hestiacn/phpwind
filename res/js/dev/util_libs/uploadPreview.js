@@ -17,7 +17,7 @@
     };
 
     function Plugin( element, options ) {
-    	if($.browser.msie) {
+    	if(window.ActiveXObject || "ActiveXObject" in window) {
 				return ;
 			}
       this.element = element;

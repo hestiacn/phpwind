@@ -51,9 +51,15 @@ class WindidUserValidator {
 
 	public static function checkOldPassword($password, $uid) {
 		$user = self::_getUserService()->getUserByUid($uid, WindidUser::FETCH_MAIN);
-		if (WindidUtility::buildPassword($password, $user['salt']) != $user['password']) {
+		if (!WindidUtility::verifyPassword($password, $user['salt'], $user['password'])) {
 			return new WindidError(WindidError::PASSWORD_ERROR);
 		}
+
+		if (WindidUtility::needUpgrade($user['password'])) {
+			$newHash = WindidUtility::upgradePassword($password, $user['salt']);
+			self::_getUserService()->updatePassword($uid, $newHash);
+		}
+		
 		return true;
 	}
 	
@@ -123,7 +129,7 @@ class WindidUserValidator {
 		if (null === $config) {
 			$config = Wekit::app('windid')->config->reg->toArray();
 		}
-		return $name ? $config[$name] : $config;
+		return $name ? ($config[$name] ?? null) : $config;
 	}
 
 	/**

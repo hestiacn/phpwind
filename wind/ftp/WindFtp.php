@@ -143,7 +143,7 @@ class WindFtp extends AbstractWindFtp {
 	/* (non-PHPdoc)
 	 * @see AbstractWindFtp::mkdir()
 	 */
-	public function mkdir($dir, $permissions = 0777) {
+	public function mkdir($dir, $permissions = 0755) {
 		$result = ftp_mkdir($this->getFtp(), $dir);
 		if (!$result) return false;
 		return $this->chmod($result, $permissions) === false ? false : true;
@@ -156,7 +156,7 @@ class WindFtp extends AbstractWindFtp {
 	 * @param int $permissions 文件的需要的权限
 	 * @return boolean 设置成功返回true,设置失败返回false
 	 */
-	private function chmod($file, $permissions = 0777) {
+	private function chmod($file, $permissions = 0755) {
 		return ftp_chmod($this->getFtp(), $permissions, $file);
 	}
 	
@@ -203,7 +203,7 @@ class WindFtp extends AbstractWindFtp {
 					'php4', 
 					'js', 
 					'css', 
-					'htm', 
+					'html', 
 					'html', 
 					'phtml', 
 					'shtml', 

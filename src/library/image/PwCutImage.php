@@ -227,7 +227,7 @@ class PwCutImage {
  	private function _createFolder($path ='') {
 		if (!is_dir($path)) {
            $this->_createFolder(dirname($path));
-           if (!@mkdir($path,0777)) return false;
+           if (!@mkdir($path,0755)) return false;
            @touch($path."/index.html");
         }
 		return true;

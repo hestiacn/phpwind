@@ -37,33 +37,33 @@ class PwHookInjectDao extends PwBaseDao {
 		return $this->getConnection()->lastInsertId();
 	}
 
-	/**
-	 * 批量添加钩子扩展信息, 影响行数
-	 *
-	 * @param array $fields
-	 * @return int
-	 */
-	public function batchAdd($fields) {
-		foreach ($fields as $key => $value) {
-			$_tmp = array();
-			$_tmp['app_id'] = $value['app_id'];
-			$_tmp['app_name'] = $value['app_name'];
-			$_tmp['hook_name'] = $value['hook_name'];
-			$_tmp['alias'] = $value['alias'];
-			$_tmp['class'] = $value['class'];
-			$_tmp['method'] = $value['method'];
-			$_tmp['loadway'] = $value['loadway'];
-			$_tmp['expression'] = $value['expression'];
-			$_tmp['created_time'] = intval($value['created_time']);
-			$_tmp['modified_time'] = intval($value['modified_time']);
-			$_tmp['description'] = $value['description'];
-			$fields[$key] = $_tmp;
-		}
-		$sql = $this->_bindSql(
-			'INSERT INTO %s (`app_id`, `app_name`, `hook_name`, `alias`, `class`, `method`, `loadway`, `expression`, `created_time`, `modified_time`, `description`) VALUES %s', 
-			$this->getTable(), $this->sqlMulti($fields));
-		return $this->getConnection()->createStatement($sql)->execute();
-	}
+    /**
+    * 批量添加钩子扩展信息, 影响行数
+    *
+    * @param array $fields
+    * @return int
+    */
+    public function batchAdd($fields) {
+        foreach ($fields as $key => $value) {
+            $_tmp = array();
+            $_tmp['app_id'] = $value['app_id'];
+            $_tmp['app_name'] = $value['app_name'];
+            $_tmp['hook_name'] = $value['hook_name'];
+            $_tmp['alias'] = $value['alias'];
+            $_tmp['class'] = $value['class'];
+            $_tmp['method'] = $value['method'] ?? '';
+            $_tmp['loadway'] = $value['loadway'] ?? '';
+            $_tmp['expression'] = $value['expression'] ?? '';
+            $_tmp['created_time'] = intval($value['created_time']);
+            $_tmp['modified_time'] = intval($value['modified_time'] ?? time());
+            $_tmp['description'] = $value['description'] ?? '';
+            $fields[$key] = $_tmp;
+        }
+        $sql = $this->_bindSql(
+            'INSERT INTO %s (`app_id`, `app_name`, `hook_name`, `alias`, `class`, `method`, `loadway`, `expression`, `created_time`, `modified_time`, `description`) VALUES %s', 
+            $this->getTable(), $this->sqlMulti($fields));
+        return $this->getConnection()->createStatement($sql)->execute();
+    }
 
 	/**
 	 * 刪除hook，返回影响行数

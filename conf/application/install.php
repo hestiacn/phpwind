@@ -4,7 +4,6 @@ defined('WEKIT_VERSION') or exit(403);
  * 应用安装配置
  */
 
-
 return array(
 	'components' => array(
 		'windView' => array(

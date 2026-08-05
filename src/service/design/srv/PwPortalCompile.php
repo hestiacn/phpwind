@@ -34,7 +34,7 @@ class PwPortalCompile {
 	 * @param $compileStr
 	 */
 	public function compilePortal($compileStr) {
-		$file = $this->dir . 'index.htm';
+		$file = $this->dir . 'index.html';
 		$content = $this->read($file);
 		$content = $this->compileDesign($content);
 		
@@ -79,7 +79,7 @@ class PwPortalCompile {
 				list($common, $tpl) = explode('.', $matche,2);
 				//解析pw-tpl id="common.segment"  如果模版目录内文件不存在,使用公共的
 				if ($common == 'common') {
-					$file = $this->dir . $tpl. '.htm';
+					$file = $this->dir . $tpl. '.html';
 					$v = $tpl;
 					$dir = $this->dir;
 					if (!WindFile::isFile($file)) {
@@ -91,7 +91,7 @@ class PwPortalCompile {
 					$dir = $this->dir;
 				}
 
-				$file = $dir . $v. '.htm';
+				$file = $dir . $v. '.html';
 				if (!WindFile::isFile($file)) {
 					WindFolder::mkRecur($dir);
 					$isAble = $this->_checkRealWriteAble($dir);
@@ -105,7 +105,7 @@ class PwPortalCompile {
 				if (!WindFile::isFile($xmlFile)) {
 					$fromFile = Wind::getRealDir('TPL:special.default.') . 'Manifest.xml';
 					@copy($fromFile, $xmlFile);
-					@chmod($xmlFile, 0777);
+					@chmod($xmlFile, 0644);
 				}
     			$content = $this->read($file);
     			if ($compile) {
@@ -127,9 +127,9 @@ class PwPortalCompile {
 	 */
 	public function replaceList($id, $repace, $tpl = 'index') {
 		if (!$tpl) return false;
-		$file = $this->dir . $tpl . '.htm';
+		$file = $this->dir . $tpl . '.html';
 		if (!WindFile::isFile($file)) {
-			$file = $this->commonDir . $tpl . '.htm';
+			$file = $this->commonDir . $tpl . '.html';
 		}
 		$content = $this->read($file);
 		if (preg_match_all('/\<pw-list\s*id=\"(\d+)\"\s*[>|\/>](.+)<\/pw-list>/isU',$content, $matches)) {
@@ -150,9 +150,9 @@ class PwPortalCompile {
 	 */
 	public function replaceTitle($name, $repace, $tpl = 'index') {
 		if (!$tpl) return false;
-		$file = $this->dir . $tpl . '.htm';
+		$file = $this->dir . $tpl . '.html';
 		if (!WindFile::isFile($file)) {
-			$file = $this->commonDir . $tpl . '.htm';
+			$file = $this->commonDir . $tpl . '.html';
 		}
 		$content = $this->read($file);
 		if (preg_match_all('/\<pw-title\s*id=\"(\w+)\"\s*[>|\/>](.+)<\/pw-title>/isU',$content, $matches)) {
@@ -168,9 +168,9 @@ class PwPortalCompile {
 	public function restoreTpl($file, $content) {
 		list($common, $tpl) = explode('.', $file, 2);
 		if ($common == 'common' || $tpl != '') {
-			$file = $this->commonDir . $tpl . '.htm';
+			$file = $this->commonDir . $tpl . '.html';
 		}  else {
-			$file = $this->dir . $file . '.htm';
+			$file = $this->dir . $file . '.html';
 		}
 		return $this->write($content, $file);
 	}
@@ -179,7 +179,7 @@ class PwPortalCompile {
 	 * 导入模块还原
 	 */
 	public function restoreList($bakData, $file = 'index') {
-		$file = $this->dir . $file . '.htm';
+		$file = $this->dir . $file . '.html';
 		$content = $this->read($file);
 		if (preg_match_all('/\<pw-list\s*id=\"(\d+)\"\s*[>|\/>](.+)<\/pw-list>/isU',$content, $matches)) {		
     		foreach ($matches[1] AS $k=>$v) {
@@ -345,7 +345,7 @@ class PwPortalCompile {
 				return false;
 			}
 		}
-		@chmod($pathfile, 0777);
+		@chmod($pathfile, 0644);
 		$fp = @fopen($pathfile, 'ab');
 		if ($fp === false) return false;
 		fclose($fp);

@@ -7,7 +7,7 @@
  ;(function(){
  	var side_my_tags = $('#J_side_my_tags');
 	//hover右侧话题
-	if($.browser.msie && $.browser.version < 7) {
+	if((window.ActiveXObject || "ActiveXObject" in window) && $.browser.version < 7) {
 		$('#J_side_my_tags > li').hover(function(e){
 			$(this).find('a.J_tag_del').show();
 		}, function(e){

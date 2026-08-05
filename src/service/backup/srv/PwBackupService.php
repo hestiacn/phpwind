@@ -327,7 +327,7 @@ class PwBackupService {
  	public static function createFolder($path ='') {
 		if ($path && !is_dir($path)) {
            self::createFolder(dirname($path));
-           if (!@mkdir($path,0777)) {
+           if (!@mkdir($path,0755)) {
 				return false;
            }
         }

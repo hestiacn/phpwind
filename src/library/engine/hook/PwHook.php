@@ -221,13 +221,13 @@ class PwHook {
 						$call = array($service, 'getAttribute');
 						break;
 					case 'config':
-						$call = array(self, '_getConfig');
+						$call = array('PwHook', '_getConfig');
 						break;
 					case 'global':
 						$call = array('Wekit', 'getGlobal');
 						break;
 					default:
-						$call = array(self, '_getRequest');
+						$call = array('PwHook', '_getRequest');
 						break;
 				}
 				$v1 = call_user_func_array($call, explode('.', $p));

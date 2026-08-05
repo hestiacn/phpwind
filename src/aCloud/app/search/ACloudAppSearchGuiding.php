@@ -42,16 +42,19 @@ class ACloudAppSearchGuiding {
 	
 	public function getSearchPage($title, $url, $charset) {
 		return <<<EOT
-<!doctype html>
-<html>
-	<head>
-		<meta charset="$charset">
-		<title>$title</title>
-		<style type="text/css">html,body{margin:0;padding:0;}</style>
-	</head>
-	<body>
-		<iframe id="searchiframe" style="border:none;overflow:hidden;" width="100%" src="$url" frameborder="0" scrolling="no"></iframe>
-	</body>
+<!DOCTYPE html>
+<html lang="{@Wekit::V('lang')}">
+<head>
+<meta charset="{@Wekit::V('charset')}">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta charset="$charset">
+<title>$title</title>
+<style type="text/css">html,body{margin:0;padding:0;}</style>
+</head>
+<body>
+	<iframe id="searchiframe" style="border:none;overflow:hidden;" width="100%" src="$url" frameborder="0" scrolling="no"></iframe>
+</body>
 </html>
 EOT;
 	}
@@ -63,36 +66,39 @@ EOT;
 	
 	public function getProxyPage($charset) {
 		return <<<EOT
-<!doctype html>
-<html>
-	<head>
-		<meta charset="$charset">
-	</head>
-	<body>
-	</body>
-	<script type="text/javascript">
-		(function(){
-			var getObj=function(id,parent){
-				return (parent?parent:document).getElementById(id);
-		    }
-			var currHash="";
-			var pParentFrame =top.document;
-			setInterval(function(){
-				var locationUrlHash =location.hash;
-				if(typeof locationUrlHash!="undefined"){
-					if(locationUrlHash!=currHash){
-						if(locationUrlHash.split("#")[1]){
-							var size=locationUrlHash.split("#")[1];
-							var w=size.split("|")[0];
-							var h=size.split("|")[1];
-							pParentFrame.getElementById("searchiframe").style.height=h+"px";
-						}
-						currHash=locationUrlHash;
+<!DOCTYPE html>
+<html lang="{@Wekit::V('lang')}">
+<head>
+<meta charset="{@Wekit::V('charset')}">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta charset="$charset">
+</head>
+<body>
+</body>
+<script type="text/javascript">
+	(function(){
+		var getObj=function(id,parent){
+			return (parent?parent:document).getElementById(id);
+		}
+		var currHash="";
+		var pParentFrame =top.document;
+		setInterval(function(){
+			var locationUrlHash =location.hash;
+			if(typeof locationUrlHash!="undefined"){
+				if(locationUrlHash!=currHash){
+					if(locationUrlHash.split("#")[1]){
+						var size=locationUrlHash.split("#")[1];
+						var w=size.split("|")[0];
+						var h=size.split("|")[1];
+						pParentFrame.getElementById("searchiframe").style.height=h+"px";
 					}
+					currHash=locationUrlHash;
 				}
-			},100)
-		})();
-	</script>
+			}
+		},100)
+	})();
+</script>
 </html>
 EOT;
 	}

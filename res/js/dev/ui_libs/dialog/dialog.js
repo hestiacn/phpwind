@@ -9,7 +9,7 @@
 ;(function ( $, window, undefined ) {
     var pluginName = 'dialog';
     var	empty = $.noop;
-    var is_ie6 = ($.browser.msie && $.browser.version < 7) ? 1 : 0;
+    var is_ie6 = ((window.ActiveXObject || "ActiveXObject" in window) && $.browser.version < 7) ? 1 : 0;
     var defaults = {
             id              : '',                           //id
             type            : 'alert',						// 默认弹出类型

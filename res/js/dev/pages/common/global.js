@@ -86,7 +86,7 @@ Wind.Util = {
 
 		$maskhtml.appendTo('body');
 
-		if($.browser.msie && $.browser.version < 7) {
+		if((window.ActiveXObject || "ActiveXObject" in window) && $.browser.version < 7) {
 			//ie6的定位
 			pos = 'absolute';
 			top = header.length ? header.height() + doc_srh : doc_srh;
@@ -167,7 +167,7 @@ Wind.Util = {
 		var timer;
 
 		//默认为按钮禁用状态
-		if(!input.val() || ($.browser.msie && input.val() == input.attr('placeholder'))) {
+		if(!input.val() || ((window.ActiveXObject || "ActiveXObject" in window) && input.val() == input.attr('placeholder'))) {
 			btn.addClass('disabled').prop('disabled', true);
 		}
 
@@ -333,7 +333,7 @@ Wind.Util = {
 		var flash_install = false,
 				flash_v = null;
 
-		if(!$.browser.msie) {
+		if(!(window.ActiveXObject || "ActiveXObject" in window)) {
 			var b_plug = navigator.plugins;
 			if (b_plug) {
 				for (var i=0; i < b_plug.length; i++) {
@@ -809,7 +809,7 @@ Wind.Util = {
 
 			if(url_matches[3] !== local_matches[3] && url_main[0] == local_main[0]) {
 				//跨子域 
-				if($.browser.msie) {
+				if(window.ActiveXObject || "ActiveXObject" in window) {
 					//ie 下跨域报错no transport
 					$.support.cors = true;
 				}
@@ -839,7 +839,7 @@ Wind.Util = {
 		}
 	});
 
-	if($.browser.msie) {
+	if(window.ActiveXObject || "ActiveXObject" in window) {
 		//ie 都不缓存
 		$.ajaxSetup({
 			cache : false
@@ -947,7 +947,7 @@ Wind.Util = {
 
 	//ie6 hover头像
 	var ava_ie6 = $('#J_ava_ie6');
-	if(ava_ie6.length && $.browser.msie && $.browser.version < 7) {
+	if(ava_ie6.length && (window.ActiveXObject || "ActiveXObject" in window) && $.browser.version < 7) {
 		ava_ie6.hover(function(){
 			ava_ie6.addClass('hover');
 		}, function(){
@@ -1097,7 +1097,7 @@ Wind.Util = {
 					//发帖页
 					position = 'absolute';
 				}else{
-					if($.browser.msie && $.browser.version < 7) {
+					if((window.ActiveXObject || "ActiveXObject" in window) && $.browser.version < 7) {
 						position = 'absolute';
 					}else{
 						position = 'fixed';
@@ -1350,7 +1350,7 @@ Wind.Util = {
 	//代码复制_表单元素
 	var clipboard_input = $('a.J_clipboard_input'); //复制按钮
 	if(clipboard_input.length) {
-		if(!$.browser.msie && !Wind.Util.flashPluginTest(9)) {
+		if(!(window.ActiveXObject || "ActiveXObject" in window) && !Wind.Util.flashPluginTest(9)) {
 			if(confirm('您的浏览器尚未安装flash插件，代码复制不可用！点击确定下载')) {
 				location.href = 'http://get.adobe.com/cn/flashplayer/';
 			};
@@ -1419,7 +1419,7 @@ $.error = function(message) {
 //回到顶部
 (function () {
     var back_top_btn = $('#back_top');
-    if ($.browser.msie && $.browser.version < 7) {
+    if ((window.ActiveXObject || "ActiveXObject" in window) && $.browser.version < 7) {
         back_top_btn.remove();
         return; //ie6不支持回到顶部
     }

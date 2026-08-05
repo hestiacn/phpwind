@@ -5,7 +5,7 @@ defined('WEKIT_VERSION') or exit(403);
  * 
  * @author Qiong Wu <papa0924@gmail.com> 2010-11-2
  * @link http://www.phpwind.com
- * @copyright Copyright &copy; 2003-2010 phpwind.com
+ * @copyright Copyright &copy; 2003-2026 larawind.org
  * @license
  */
 return array(
@@ -72,7 +72,7 @@ return array(
 	),
 	'fileCache' => array(
 		'path' => 'LIB:engine.extension.cache.PwFileCache',
-// 		'path' => 'WIND:cache.strategy.WindFileCache',
+		//'path' => 'WIND:cache.strategy.WindFileCache',
 		'scope' => 'application',
 		'config' => array(
 			'dir' => 'DATA:cache',	//缓存文件存放的目录,注意可读可写

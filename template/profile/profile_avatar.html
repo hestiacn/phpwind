@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="{@Wekit::V('lang')}">
+<head>
+<meta charset="{@Wekit::V('charset')}">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<template source='TPL:common.head' load='true' />
+<link href="{@theme:css}/profile.css?v={@NEXT_RELEASE}" rel="stylesheet" />
+<meta  http-equiv="pragma" content="no-cache" />
+<meta  http-equiv="cache-control" content="no-cache" />
+<meta  http-equiv="expires" content="0" />
+</head>
+<body>
+<div class="wrap">
+	<template source='TPL:common.header' load='true' />
+	<div class="main_wrap">
+		<div class="bread_crumb">
+			<a href="{@url:}" class="home" title="{@C:site.info.name}">首页</a><em>&gt;</em><a href="{@url:profile/index/run}">设置</a>
+<!--#
+$_profileBread = Wind::getApp()->getResponse()->getData('G','profileBread');
+foreach ($_profileBread as $key => $_item) {
+if (!$_item || !is_array($_item)) continue;
+#-->
+			<em>&gt;</em><a href="{$_item['url']}">{$_item['title']}</a>
+<!--#}#-->
+		</div>
+		<div class="cc profile_page">
+			<div class="md">
+				<template source='profile_left' load="true" />
+			</div>
+			<div class="cm">
+				<div class="cw">
+					<div class="box_wrap">
+<!--头像上传开始-->
+						<div class="content">
+							<div class="profile_nav">
+								<ul>
+									<li class="current"><a href="{@url:profile/avatar/run?_left=avatar}">更改头像</a></li>
+								</ul>
+							</div>
+						<!--#if ($isAvatarBan) {
+							$endTime = $banInfo['end_time'] > 0 ? Pw::time2str($banInfo['end_time'], 'Y年m月d日 H:i') : '永久';
+						#-->
+							<div class="profile_ct">
+								<div class="tips_icon">由于“{$banInfo['reason']|html}”被{$banInfo['operator']}禁止至{$endTime}</div>
+							</div>
+						<!--#} elseif ($type != 'nomal') {#-->
+							<div class="profile_ct">
+							    <div style="height:420px;width:748px;">
+							        <div style="float: left;height:420px;width:500px;background-color: #e4e4e4;">
+    								    <img style="display:none" id="image" src="http://pw9t1.a.com/attachment/2412/thread/2_1_741cbe3c3104f02.jpg" alt="Picture">
+    								</div>
+							        <div style="float: left;width: 248px;text-align: center;">
+							            <div style="width:200px;margin: auto;">
+							                <img id="myAvatar" src="{@Pw::getAvatar($loginUser->uid, 'big')}?v={@time()}" width="200" height="200">
+							            </div>
+							            <a class="btn btn_submit" style="position: relative;"><input id="fileAvatar" type="file" name="avatar" style="opacity: 0;position: absolute;top: 0;right: 0;bottom: 0;left: 0;">选择图片</a>
+							            <a id="saveAvatar" class="btn btn_submit" style="position: relative;display: none;">保存头像</a>
+							        </div>
+							    </div>
+								
+								<div class="other_upload">如果无法上传头像，请尝试使用<a href="{@url:profile/avatar/run?type=nomal}">普通上传模式</a></div>
+							</div>
+						<!--#} else {#-->
+							<div class="avatar_other">
+								<form id="J_avatgar_normal_form" action="{$avatarArr['postUrl']|url}&_json=1" method="post" enctype="multipart/form-data" >
+								<dl class="cc">
+									<dt>
+										<img class="J_avatar J_previewImg" src="{@Pw::getAvatar($loginUser->uid, 'big')}" data-type="big" width="200" height="200" />
+									</dt>
+									<dd>
+										<div class="mb10"><input type="file" name="avatar" class="J_upload_preview"></div>
+										<div class="gray mb20">支持JPG、JPEG、PNG文件格式</div>
+										<button type="submit" class="btn btn_submit btn_big mr20" id="J_avatgar_normal_btn">保存</button>
+									</dd>
+								</dl>
+								</form>
+								<div class="other_upload">返回 <a href="{@url:profile/avatar/run}">高级上传模式</a></div>
+							</div>
+						<!--#}#-->
+						</div>
+<!--头像上传结束-->
+					<img src="{@Pw::getAvatar($loginUser->uid, 'big')}" style="display:none">
+					<img src="{@Pw::getAvatar($loginUser->uid, 'middle')}" style="display:none">
+					<img src="{@Pw::getAvatar($loginUser->uid, 'small')}" style="display:none">
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+	<template source='TPL:common.footer' load='true' />
+</div>
+<script>
+var cropper = null;
+var croppedCanvas = null;
+Wind.ready(document, function(){
+	Wind.use('jquery', 'global','dialog');
+	<!--# if ($type == 'nomal') {#-->
+		Wind.js(GV.JS_ROOT + 'pages/profile/profileAvatarNormal.js?v=' + GV.JS_VERSION)
+	<!--#}#-->
+	<!--# if($type!='nomal'){ #-->
+	Wind.css(GV.JS_ROOT + 'util_libs/cropperjs/css/cropper.css')
+	Wind.js(GV.JS_ROOT+'util_libs/cropperjs/js/cropper.js',function(){
+	    function initCropper(){
+	        $('#saveAvatar').show();
+	        cropper = new Cropper($('#image')[0],{
+                viewMode:1,//禁止裁剪框超出图片边界
+                autoCropArea:1,
+                //background:false,
+                aspectRatio:1,
+                data: {
+                    width: 640, // 设置宽度为640像素
+                    height: 640 // 设置高度为480像素
+                },
+                crop: function (e) {
+                    setTimeout(function(){
+                        var croppedCanvas = cropper.getCroppedCanvas();
+                        var imageData = croppedCanvas.toDataURL('image/jpeg');
+                        $('#myAvatar').attr('src',imageData)
+                    },0)
+                }
+            })
+	    }
+	    $('#fileAvatar').on('change', function() {
+	        var file = this.files[0];
+            var windowURL = window.URL || window.webkitURL;
+            file = windowURL.createObjectURL(file);
+	        $('#image').attr('src',file)
+    	    if(cropper !== null){
+    	        cropper.reset();
+    	        cropper.replace($('#image').attr('src'))
+    	    }else{
+    	        initCropper()
+    	    }
+	    })
+	    
+	    
+	    
+	    $('#saveAvatar').click(function(){
+	        
+	        cropper.getCroppedCanvas().toBlob(function (blob) {
+                const file = new File([blob], "image.jpg", {
+                    type: "image/jpeg",
+                    lastModified: new Date().getTime(), // 或者其他适当的时间戳
+                })
+        	    var formData = new FormData();
+                //var imageFile = $('#image')[0].files[0];
+                //var imageFile = $('#myAvatar')[0].files[0]; // 获取文件
+                formData.append('Filedata',file);
+                formData.append('csrf_token',GV.TOKEN)
+        	    $.ajax({
+                    url: '{$avatarArr['postUrl']|text}&_json=1', // 服务器上传地址
+                    type: 'POST',
+                    data: formData,
+                    contentType: false, // 防止jQuery修改contentType
+                    processData: false, // 防止jQuery处理data成字符串
+                    //contentType: "multipart/form-data",
+                    //contentType: "multipart/form-data; boundary=----WebKitFormBoundary7MA4YWxkTrZu0gW",
+                    success: function (response) {
+                        if(response==1){
+                            Wind.dialog({
+                				message : '图片上传成功',
+                				type : 'alert',
+                            })
+                        }else{
+                            Wind.dialog({
+                				message : '图片上传失败'+response,
+                				type : 'alert',
+                            })
+                        }
+                    },
+                    error: function () {
+                        console.log('图片上传失败');
+                        Wind.dialog({
+                				message : '系统错误',
+                				type : 'alert',
+                            })
+                    }
+                });
+            })
+	    })
+	})
+	<!--#}#-->
+});
+</script>
+</body>
+</html>

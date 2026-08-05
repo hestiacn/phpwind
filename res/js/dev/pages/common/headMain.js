@@ -52,7 +52,7 @@
 						});
 					}
 
-					if($.browser.msie && $.browser.version < 7) {
+					if((window.ActiveXObject || "ActiveXObject" in window) && $.browser.version < 7) {
 						$hm_list.on('mouseenter', 'li', function(){
 							$(this).addClass('current');
 						}).on('mouseleave', 'li', function(){
@@ -73,7 +73,7 @@
 		},
 		IE6Height : function() {
 			//ie6 高度判定
-			if ($.browser.msie && $.version === '6.0') {
+			if ((window.ActiveXObject || "ActiveXObject" in window) && $.version === '6.0') {
 				if ($(hm_list).height() > this.max_height) {
 					$(hm_list).css('height', this.max_height);
 				} else {

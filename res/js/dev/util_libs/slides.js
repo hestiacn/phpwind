@@ -163,7 +163,7 @@
 								// if fixed height
 									control.children(':eq('+ next +')', elem).fadeIn(option.fadeSpeed, option.fadeEasing, function(){
 										// fix font rendering in ie, lame
-										if($.browser.msie) {
+										if(window.ActiveXObject || "ActiveXObject" in window) {
 											$(this).get(0).style.removeAttribute('filter');
 										}
 									});

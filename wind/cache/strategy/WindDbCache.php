@@ -113,7 +113,7 @@ class WindDbCache extends AbstractWindCache {
 	 * @param WindConnection $connection 数据库链接对象,缺省值为null
 	 * @param array $config 缓存的配置文件,缺省值为array()
 	 */
-	public function __construct(WindConnection $connection = null, $config = array()) {
+	public function __construct(?WindConnection $connection = null, $config = array()) {
 		$connection && $this->setConnection($connection);
 		$config && $this->setConfig($config);
 	}

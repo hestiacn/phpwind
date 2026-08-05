@@ -10,7 +10,7 @@
 
 	var WindEditor = window.WindEditor,
 		browser = $.browser,
-		ie = browser.msie,
+		ie = (window.ActiveXObject || "ActiveXObject" in window),
 		ie6 = ie && browser.version < 7,
 		mozilla = browser.mozilla,
 		webkit = browser.webkit,

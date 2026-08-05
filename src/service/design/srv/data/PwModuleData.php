@@ -73,63 +73,63 @@ class PwModuleData {
 		return  $data;
 	}
 
-
-	
-	protected function setDesignData() {
-		$usedDataid = $delDataIds = $_data = array();
-		$delImages = '';
-		$delImgIds = array();
-		$ds = Wekit::load('design.PwDesignData');
-		$data = $ds->getDataByModuleid($this->bo->moduleid);
-		$limit = $this->getLimit();
-		foreach ($data AS $v) {
-			if ($v['is_reservation']){
-				$delDataIds[] = $v['data_id'];//不删附件
-				continue;
-			}
-			if ($v['data_type'] == PwDesignData::AUTO && !$v['is_edited']) {
-				$delDataIds[] = $v['data_id'];
-				$_data[] = array();
-				if ($v['from_type'] != PwDesignData::FROM_PUSH ){
-					$extend = unserialize($v['extend_info']);
-					$delImages .= $extend['standard_image'];
-					isset($extend['__asyn']) && $delImgIds[] = $extend['__asyn'];
-				}
-				continue;
-			} 
-			if ($v['end_time'] > 0 && $v['end_time'] < $this->time) {
-				$delDataIds[] = $v['data_id'];
-				$_data[] = array();
-				if ($v['from_type'] != PwDesignData::FROM_PUSH ){
-					$extend = unserialize($v['extend_info']);
-					$delImages .= $extend['standard_image'];
-					isset($extend['__asyn']) && $delImgIds[] = $extend['__asyn'];
-				}
-				continue;
-			}
-			
-			
-			if ($v['from_type'] == PwDesignData::FROM_PUSH ) {
-				$this->pushids[] = $v['from_id'];
-			} else {
-				$this->autoids[] = $v['from_id'];
-			}
-			$_data[] = $v;
-		}
-		
-		//格式化门户数据系列，无数据的补空；
-		for($i = 0; $i < $limit; $i++) {
-			$this->designData[] = isset($_data[$i]) ? $_data[$i] : array();
-			$_data[$i]['data_id'] && $usedDataid[] = $_data[$i]['data_id'];
-		}
-		
-		foreach ($data AS $v) {
-			if ($v['data_id'] && !in_array($v['data_id'], $usedDataid)) $delDataIds[] = $v['data_id'];
-		}
-		$ds->batchDelete($delDataIds);
-		if ($delImages) Wekit::load('design.srv.PwDesignImage')->clearFiles($this->bo->moduleid, explode('|||', $delImages));
-		if ($delImgIds) Wekit::load('design.PwDesignAsynImage')->batchDelete($delImgIds);
-	}
+    protected function setDesignData() {
+        $usedDataid = $delDataIds = $_data = array();
+        $delImages = '';
+        $delImgIds = array();
+        $ds = Wekit::load('design.PwDesignData');
+        $data = $ds->getDataByModuleid($this->bo->moduleid);
+        $limit = $this->getLimit();
+        foreach ($data AS $v) {
+            if ($v['is_reservation']){
+                $delDataIds[] = $v['data_id'];//不删附件
+                continue;
+            }
+            if ($v['data_type'] == PwDesignData::AUTO && !$v['is_edited']) {
+                $delDataIds[] = $v['data_id'];
+                $_data[] = array();
+                if ($v['from_type'] != PwDesignData::FROM_PUSH ){
+                    $extend = unserialize($v['extend_info']);
+                    $delImages .= $extend['standard_image'];
+                    isset($extend['__asyn']) && $delImgIds[] = $extend['__asyn'];
+                }
+                continue;
+            } 
+            if ($v['end_time'] > 0 && $v['end_time'] < $this->time) {
+                $delDataIds[] = $v['data_id'];
+                $_data[] = array();
+                if ($v['from_type'] != PwDesignData::FROM_PUSH ){
+                    $extend = unserialize($v['extend_info']);
+                    $delImages .= $extend['standard_image'];
+                    isset($extend['__asyn']) && $delImgIds[] = $extend['__asyn'];
+                }
+                continue;
+            }
+            
+            
+            if ($v['from_type'] == PwDesignData::FROM_PUSH ) {
+                $this->pushids[] = $v['from_id'];
+            } else {
+                $this->autoids[] = $v['from_id'];
+            }
+            $_data[] = $v;
+        }
+        
+        //格式化门户数据系列，无数据的补空；
+        for($i = 0; $i < $limit; $i++) {
+            $this->designData[] = isset($_data[$i]) ? $_data[$i] : array();
+            if (!empty($_data[$i]['data_id'])) {
+                $usedDataid[] = $_data[$i]['data_id'];
+            }
+        }
+        
+        foreach ($data AS $v) {
+            if ($v['data_id'] && !in_array($v['data_id'], $usedDataid)) $delDataIds[] = $v['data_id'];
+        }
+        $ds->batchDelete($delDataIds);
+        if ($delImages) Wekit::load('design.srv.PwDesignImage')->clearFiles($this->bo->moduleid, explode('|||', $delImages));
+        if ($delImgIds) Wekit::load('design.PwDesignAsynImage')->batchDelete($delImgIds);
+    }
 
 	protected function getLimit() {
 		//if ($this->_limit) return $this->_limit;

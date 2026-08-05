@@ -9,7 +9,7 @@
  
 ;(function(){
 	//ie6 hover
-	if($.browser.msie && $.browser.version < 7) {
+	if((window.ActiveXObject || "ActiveXObject" in window) && $.browser.version < 7) {
 		$('#J_notice_list > .J_notice_item').hover(function(){
 			$(this).addClass('ct_ie6');
 		}, function(){

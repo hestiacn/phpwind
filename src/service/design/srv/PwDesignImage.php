@@ -172,7 +172,7 @@ class PwDesignImage {
 		if (!$path) return false;
 		if (!is_dir($path)) {
            $this->createFolder(dirname($path));
-           if (!@mkdir($path,0777)) return false;
+           if (!@mkdir($path,0755)) return false;
         }
 		return true;
 	}

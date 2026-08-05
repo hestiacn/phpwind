@@ -14,7 +14,7 @@ Wind.use('dialog', function(){
 	var posts_checkbox = $('#J_posts_list input.J_check'),		//所有帖子选择框
 		post_manage_main = $('#J_post_manage_main'),					//帖子操作面板
 		post_checked_count = $('#J_post_checked_count'),				//帖子操作面板里的选中篇数
-		is_ie6 = $.browser.msie && $.browser.version < 7,				//ie6
+		is_ie6 = (window.ActiveXObject || "ActiveXObject" in window) && $.browser.version < 7,				//ie6
 		checkall = $('input.J_check_all');								//全选
 	
 	posts_checkbox.prop('checked', false);

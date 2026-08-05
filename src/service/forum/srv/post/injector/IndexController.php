@@ -159,7 +159,7 @@ class IndexController extends PwBaseController {
 	private function _WriteDownImg($imgs) {
 		$imgdir = ATTACH_PATH . 'downremoteimg';
 		if (!file_exists($imgdir)) {
-			mkdir($imgdir, 0777);
+			mkdir($imgdir, 0755);
 		}
 		$n = 1;
 		foreach($imgs as $v) {

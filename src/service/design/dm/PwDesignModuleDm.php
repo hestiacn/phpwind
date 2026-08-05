@@ -41,9 +41,9 @@ class PwDesignModuleDm extends PwBaseDm {
 	}
 	
 	public function setProperty($array) {
-		$array['titlenum'] = (int)$array['titlenum'];
-		$array['desnum'] = (int)$array['desnum'];
-		$array['limit'] = (int)$array['limit'];
+		$array['titlenum'] = (int)($array['titlenum'] ?? 0);
+		$array['desnum'] = (int)($array['desnum'] ?? 0);
+		$array['limit'] = (int)($array['limit'] ?? 0);
 		$this->_data['module_property'] = serialize($array);
 		return $this;
 	}

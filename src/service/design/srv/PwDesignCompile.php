@@ -107,7 +107,7 @@ class PwDesignCompile {
     	if ($this->isDesign) {
     	    if ($this->pageBo->getLock()) {
 	    		$this->isDesign = false;
-	    		$data .= '<template source="TPL:design.segment.toolbar_lock" load="true" />';
+	    		$data .= '<template source="TPL:design.segment.toolbar_lock" load="true">';
 	    		$data .= '<div style="display:none">';
 	    		$data .= '<input id="J_pageid"  name="pageid" type="hidden" value="'.$this->pageid.'">';
 	    		$data .= '<input id="J_uri" name="uri" type="hidden" value="'.$uri.'">';
@@ -119,8 +119,8 @@ class PwDesignCompile {
 				} else {
 					$data .= '<?php $toolbar = "nodesign";?>';
 				}
-	    		//$data .= '<action action="design/design/toolbar" args="array(\'pageid\'=>'.$this->pageid.')" isRedirect="false" />';
-				$data .= '<template source="TPL:design.segment.toolbar" load="true" />';
+	    		//$data .= '<action action="design/design/toolbar" args="array(\'pageid\'=>'.$this->pageid.')" isRedirect="false">';
+				$data .= '<template source="TPL:design.segment.toolbar" load="true">';
 				$data .= '<div style="display:none">';
 	    		$data .= '<input id="J_pageid"  name="pageid" type="hidden" value="'.$this->pageid.'">';
 	    		$data .= '<input id="J_uri" name="uri" type="hidden" value="'.$uri.'">';

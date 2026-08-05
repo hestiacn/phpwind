@@ -280,7 +280,7 @@
 	});
 
 	window.ieHolder = function(input){
-		if($.browser.msie) {
+		if(window.ActiveXObject || "ActiveXObject" in window) {
 			if(!input.val()) {
 				input.val(input.attr('placeholder'));
 			}
@@ -301,7 +301,7 @@
 	}
 
 	//ie6 hover
-	if($.browser.msie && $.browser.version < 7) {
+	if((window.ActiveXObject || "ActiveXObject" in window) && $.browser.version < 7) {
 		side_list.on('mouseenter', 'li', function(){
 			$(this).addClass('hover');
 		}).on('mouseleave', 'li', function(){

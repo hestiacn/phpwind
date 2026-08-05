@@ -25,8 +25,7 @@ class AdminFounderService {
 			return array();
 		}
 		$founder = $this->getFounders();
-		list($md5pwd) = explode('|', $founder[$username], 2);
-		if (Pw::getPwdCode($md5pwd) != $password) {
+		if (!password_verify($password, $founder[$username])) {
 			return array();
 		}
 		if (!$user = $this->loadUserService()->getUserByName($username)) {
@@ -61,7 +60,7 @@ class AdminFounderService {
 		$r = $this->loadUserService()->setUser($username, $password, $email, '3', $uid);
 		if ($r instanceof PwError) return $r;
 		
-		$this->_founder[$username] = $this->encryptPwd($password);
+		$this->_founder[$username] = password_hash($password, PASSWORD_DEFAULT);
 		$r = $this->updateFounder();
 		if ($r instanceof PwError) return $r;
 		
@@ -87,7 +86,7 @@ class AdminFounderService {
 		if ($r instanceof PwError) return $r;
 		
 		if ($password) {
-			$this->_founder[$username] = $this->encryptPwd($password);
+			$this->_founder[$username] = password_hash($password, PASSWORD_DEFAULT);
 			$r = $this->updateFounder();
 			if ($r instanceof PwError) return $r;
 		}
@@ -98,25 +97,25 @@ class AdminFounderService {
 	/**
 	 * 校验密码
 	 *
-	 * @param string $pwd1 加密后
-	 * @param string $pwd2 加密前
-	 * @return false|pwd 不相等返回false，相同则返回md5pwd
+	 * @param string $pwd1 存储的密码哈希
+	 * @param string $pwd2 用户输入的密码
+	 * @return false|string 不相等返回false，相同则返回密码哈希
 	 */
 	public function checkPwd($pwd1, $pwd2) {
-		list($md5pwd, $salt) = explode('|', $pwd1, 2);
-		if (md5($pwd2 . $salt) != $md5pwd) return false;
-		return $md5pwd;
+		if (!password_verify($pwd2, $pwd1)) {
+			return false;
+		}
+		return $pwd1;
 	}
 
 	/**
-	 * 创始密码人加密
+	 * 创始人密码加密
 	 *
 	 * @param string $password
 	 * @return string
 	 */
 	public function encryptPwd($password) {
-		$salt = WindUtility::generateRandStr(6);
-		return md5($password . $salt) . '|' . $salt;
+		return password_hash($password, PASSWORD_DEFAULT);
 	}
 
 	/**
@@ -194,5 +193,3 @@ class AdminFounderService {
 			array('{service}' => __CLASS__, '{userservice}' => 'IAdminUserDependenceService'));
 	}
 }
-
-?>
