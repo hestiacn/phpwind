@@ -37,8 +37,7 @@
 	<!--消息下拉菜单-->
 	<div id="J_head_msg_pop" tabindex="0" aria-label="消息下拉菜单,按ESC键关闭菜单" class="header_menu_wrap my_message_menu" style="display:none;">
 		<div class="header_menu cc">
-			<div class="core_arrow_top" style="left:243px;"><em></em><span></span></div>
-			<div class="header_menu_hd" id="J_head_pl_hm" style="display:none;"><span class="{$messageClass} header_message_down">消息<em class="core_num J_hm_num">{$messageCount}</em></span></div>
+			<div class="header_menu_hd" id="J_head_pl_hm"><span class="{$messageClass} header_message_down">消息<em class="core_num J_hm_num">{$messageCount}</em></span></div>
 			<div id="J_head_msg" class="my_message_content"><div class="pop_loading"></div></div>
 		</div>
 	</div>
@@ -49,8 +48,7 @@
 		<div class="fl">
 		<div id="J_head_user_menu" role="menu" class="header_menu_wrap my_menu_wrap" style="display:none;">
 			<div class="header_menu my_menu cc">
-				<div class="core_arrow_top" style="left:63px;"><em></em><span></span></div>
-				<div class="header_menu_hd" id="J_head_pl_user" style="display:none;"><span title="{$loginUser->username}" class="username">{@Pw::substrs($loginUser->username,6)}</span><em class="core_arrow_up"></em></div>
+				<div class="header_menu_hd" id="J_head_pl_user"><span title="{$loginUser->username}" class="username">{@Pw::substrs($loginUser->username,6)}</span><em class="core_arrow_up"></em></div>
 				<ul class="ct cc">
 				<!--# $nav = Wekit::load('SRV:nav.bo.PwNavBo');
 					$myNav = $nav->getNavFromConfig('my');
@@ -103,4 +101,3 @@
 	</audio>
 	<!--# } #-->
 <!--# } #-->
-<a id="kuanping" style="float: right;padding: 8px 10px 0 0;color: #fff;">宽屏模式</a>

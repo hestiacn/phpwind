@@ -23,7 +23,7 @@ class WindConfigParser implements IWindConfigParser {
 	/* (non-PHPdoc)
      * @see IWindConfigParser::parse()
      */
-	public function parse($configPath, $alias = '', $append = '', AbstractWindCache $cache = null) {
+	public function parse($configPath, $alias = '', $append = '', ?AbstractWindCache $cache = null) {
 		if ($alias && $cache && ($config = $this->getCache($alias, $append, $cache))) return $config;
 		if (!is_file($configPath)) throw new WindException(
 			'[parser.WindConfigParser.parse] The file \'' . $configPath . '\' is not exists');

@@ -9,6 +9,7 @@
 		<strong>请登录后再继续</strong>
 	</div>
 	<form id="J_qlogin_form" action="{@url:u/login/dorun}" method="post">
+	<input type="hidden" name="csrf_token" value="{@G:csrf_token}">
 	<div class="pop_cont">
 		<div id="J_qlogin_tip" style="display:none;"><span class="tips"></span></div>
 		<dl class="cc">

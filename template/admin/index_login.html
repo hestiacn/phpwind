@@ -22,6 +22,7 @@
 	<div class="wrap">
 		<h1><a href="{@G:url.base}">phpwind 后台管理中心</a></h1>
 		<form method="post" name="login" action="{@url:index/login}" autoComplete="off">
+			<input type="hidden" name="csrf_token" value="<?php echo isset($_COOKIE['csrf_token']) ? $_COOKIE['csrf_token'] : ''; ?>">
 			<div class="login">
 				<ul>
 					<li>
@@ -46,9 +47,9 @@
 
 <script>
 var GV = {
-	JS_ROOT : "{@G:url.res}/js/dev/",																									//js目录
-	JS_VERSION : "{@NEXT_RELEASE}",																										//js版本号
-	TOKEN : '{@Wind::getComponent('windToken')->saveToken('csrf_token')}'	//token ajax全局
+	JS_ROOT : "{@G:url.res}/js/dev/",			//js目录
+	JS_VERSION : "{@NEXT_RELEASE}",			    //js版本号
+	TOKEN : '{@WindCookie::get('csrf_token')}',	//token ajax全局
 };
 </script>
 <script src="{@G:url.js}/wind.js?v{@NEXT_RELEASE}"></script>

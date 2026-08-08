@@ -5,16 +5,16 @@
 <script>
 //全局变量，是Global Variables不是Gay Video喔
 var GV = {
-	JS_ROOT : "{@G:url.res}/js/dev/",																									//js目录
-	JS_VERSION : "{@NEXT_RELEASE}",																										//js版本号
-	TOKEN : '{@Wind::getComponent('windToken')->saveToken('csrf_token')}',	//token ajax全局
-	REGION_CONFIG : {},
-	SCHOOL_CONFIG : {},
-	URL : {
-		LOGIN : '{@G:loginUrl}',																													//后台登录地址
+	JS_ROOT:"{@G:url.res}/js/dev/",																									//js目录
+	JS_VERSION:"{@NEXT_RELEASE}",																										//js版本号
+	TOKEN:'{@WindCookie::get('csrf_token')}',	//token ajax全局
+	REGION_CONFIG:{},
+	SCHOOL_CONFIG:{},
+	URL:{
+		LOGIN:'{@G:loginUrl}',																													//后台登录地址
 		IMAGE_RES: '{@G:url.images}',																										//图片目录
-		REGION : '{@url:misc/webData/area|pw}',					//地区
-		SCHOOL : '{@url:misc/webData/school|pw}'				//学校
+		REGION:'{@url:misc/webData/area|pw}',					//地区
+		SCHOOL:'{@url:misc/webData/school|pw}'				//学校
 	}
 };
 </script>

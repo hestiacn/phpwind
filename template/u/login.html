@@ -53,7 +53,7 @@
                     <!-- 登录表单 -->
                     <div class="reg_cont">
                         <form id="J_u_login_form" action="<?php echo WindUrlHelper::createUrl('u/login/dorun'); ?>" method="post" autocomplete="off">
-                            
+                            <input type="hidden" name="csrf_token" value="<?php echo isset($_COOKIE['csrf_token']) ? $_COOKIE['csrf_token'] : ''; ?>">
                             <div class="reg_form">
                                 
                                 <?php if ($url): ?>
@@ -180,7 +180,7 @@
         // 验证码刷新
         $(document).on('click', '#J_verify_update_a', function(e) {
             e.preventDefault();
-            $('#J_verify_code').html('<img src="<?php echo WindUrlHelper::createUrl('verify/index/show'); ?>" onclick="this.src=this.src+\'&\'+Math.random()" />');
+            $('#J_verify_code').html('<img src="index.php?m=verify&a=get&rand=<?php echo time(); ?>" onclick="this.src=this.src+\'&\'+Math.random()" />');
         });
         <?php if ($verify): ?>
         $('#J_verify_update_a').click();

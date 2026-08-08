@@ -26,9 +26,9 @@ interface IWindConfigParser {
 	 * @param string $configPath 待解析的文件路径
 	 * @param string $alias 解析后保存的key名,默认为空,及不保存
 	 * @param string $append 追加的文件,默认为空
-	 * @param AbstractWindCache $cache  缓存策略默认为null及不保存
+	 * @param AbstractWindCache|null $cache 缓存策略默认为null及不保存
 	 * @return array 解析结果
 	 */
-	public function parse($configPath, $alias = '', $append = '',  AbstractWindCache $cache = null);
+	public function parse($configPath, $alias = '', $append = '', ?AbstractWindCache $cache = null);
 
 }

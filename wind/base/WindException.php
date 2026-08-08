@@ -45,6 +45,13 @@ class WindException extends Exception {
 	public function buildMessage($message, $code) {
 		$message = str_replace(array("<br />", "<br>", "\r\n"), '', $message);
 		$_message = $this->messageMapper($code);
+		
+		if (is_array($message)) {
+			$message = implode(' ', $message);
+		} elseif (!is_string($message)) {
+			$message = (string)$message;
+		}
+		
 		return $_message ? str_replace('$message', $message, $_message) : $message;
 	}
 

@@ -14,6 +14,7 @@
 			<div class="reg_cont_wrap">
 				<div class="reg_cont">
 					<form id="J_register_form" action="{@url:u/register/dorun}" method="POST">
+					<input type="hidden" name="csrf_token" value="<?php echo isset($_COOKIE['csrf_token']) ? $_COOKIE['csrf_token']:''; ?>">
 					<div class="reg_form">
 						<!--#if ($config['type'] == 2) {#-->
 						<dl>
@@ -133,8 +134,8 @@ Wind.use('jquery', 'global', 'validate', 'emailAutoMatch', function(){
 	*/
 		var reg_code = $('#J_reg_code');
 		Wind.Util.getVerifyTemp({
-			wrap : $('#J_register_verify'),
-			afterClick : function(){
+			wrap:$('#J_register_verify'),
+			afterClick:function(){
 				$('#J_reg_tip_code').html('');
 				reg_code.val('');
 			}
@@ -143,25 +144,25 @@ Wind.use('jquery', 'global', 'validate', 'emailAutoMatch', function(){
 	
 	//聚焦时默认提示
 	var focus_tips = {
-		invitecode : '本站开启邀请注册，请填写邀请码',
-		username : '{$nameReg}',
-		password : '{$pwdReg}',
-		repassword : '请再输入一遍您上面填写的密码',
-		email : '请填写真实的电子邮箱',
-		regreason : '注册原因是管理员判断是否审核通过的主要参考依据',
-		mobileCode : '请填写收到的手机验证码',
-		qq : '',
-		msn : '',
-		aliww : '',
-		code : ''
+		invitecode:'本站开启邀请注册，请填写邀请码',
+		username:'{$nameReg}',
+		password:'{$pwdReg}',
+		repassword:'请再输入一遍您上面填写的密码',
+		email:'请填写真实的电子邮箱',
+		regreason:'注册原因是管理员判断是否审核通过的主要参考依据',
+		mobileCode:'请填写收到的手机验证码',
+		qq:'',
+		msn:'',
+		aliww:'',
+		code:''
 	};
 	
 	//密码强度
 	var passwordRank = {
-		1 : '<span class="pwd_strength_1"></span>弱',
-		2 : '<span class="pwd_strength_2"></span>弱',
-		3 : '<span class="pwd_strength_3"></span>中',
-		4 : '<span class="pwd_strength_4"></span>强'
+		1:'<span class="pwd_strength_1"></span>弱',
+		2:'<span class="pwd_strength_2"></span>弱',
+		3:'<span class="pwd_strength_3"></span>中',
+		4:'<span class="pwd_strength_4"></span>强'
 	};
 	
 	var register_form = $("#J_register_form"),
@@ -171,129 +172,129 @@ Wind.use('jquery', 'global', 'validate', 'emailAutoMatch', function(){
 
 	//validate插件修改了remote ajax验证返回的response处理方式；增加密码强度提示 passwordRank
 	register_form.validate({
-		//debug : true,
+		//debug:true,
 		errorPlacement: function(error, element) {
 			//错误提示容器
 			$('#J_reg_tip_'+ element[0].name).html(error);
 		},
 		errorElement: 'span',
-		errorClass : 'tips_icon_error',
-		validClass		: 'tips_icon_success',
-		onkeyup : false,
-		focusInvalid : false,
+		errorClass:'tips_icon_error',
+		validClass	:'tips_icon_success',
+		onkeyup:false,
+		focusInvalid:false,
 		rules: {
-			invitecode : {
-				required	: true,
-				remote		: {
-					url : "{@url:u/register/checkInvitecode}",
-					type : 'post',
+			invitecode:{
+				required:true,
+				remote	:{
+					url:"{@url:u/register/checkInvitecode}",
+					type:'post',
 					dataType: "json",
-					data : {
-						invitecode : function(){
+					data:{
+						invitecode:function(){
 							return $("#J_reg_invitecode").val();
 						}
 					}
 				}
 			},
 			username: {
-				required	: true,
-				remote		: {
-					url : "{@url:u/register/checkusername}",
-					type : 'post',
+				required:true,
+				remote	:{
+					url:"{@url:u/register/checkusername}",
+					type:'post',
 					dataType: "json",
-					data : {username : function(){
+					data:{username:function(){
 							return $("#J_reg_username").val();
 						}
 					}
 						   //返回的信息就是messagesss
 				}
 			},
-			password : {
+			password:{
 				required: true,
-				remote : {
-					url : '{@url:u/register/checkpwd}',		//验证密码
+				remote:{
+					url:'{@url:u/register/checkpwd}',		//验证密码
 					dataType: "json",
-					type : 'post',
-					data : {
-						username : function(){
+					type:'post',
+					data:{
+						username:function(){
 							return reg_username.val();
 						},
-						pwd : function(){
+						pwd:function(){
 							return reg_password.val();
 						}
 					}
 				}
 			},
-			repassword : {
-				required : true,
-				equalTo : '#J_reg_password'
+			repassword:{
+				required:true,
+				equalTo:'#J_reg_password'
 			},
-			email : {
-				required : true,
-				email : true,
-				remote : {
-					url : "{@url:u/register/checkemail}",
+			email:{
+				required:true,
+				email:true,
+				remote:{
+					url:"{@url:u/register/checkemail}",
 					dataType: "json",
-					type : 'post',
-					data : {
-						email :  function(){
+					type:'post',
+					data:{
+						email: function(){
 							return $("#J_reg_email").val();
 						}
 					}
 				}
 			},
-			regreason : {
-				required : true,
-				maxlength : 500
+			regreason:{
+				required:true,
+				maxlength:500
 			},
-			mobileCode : {
-				required : true,
-				remote : {
-					url : '{@url:u/mobile/checkmobilecode}',		//验证手机验证码
+			mobileCode:{
+				required:true,
+				remote:{
+					url:'{@url:u/mobile/checkmobilecode}',		//验证手机验证码
 					dataType: "json",
-					type : 'post',
-					data : {
-						mobileCode : function(){
+					type:'post',
+					data:{
+						mobileCode:function(){
 							return $('#J_reg_mobileCode').val();
 						},
-						mobile : function(){
+						mobile:function(){
 							return $('#J_reg_mobile').val();
 						}
 					}
 				}
 			},
-			qq : {
-				required : true
+			qq:{
+				required:true
 			},
-			msn : {
-				required : true
+			msn:{
+				required:true
 			},
-			aliww : {
-				required : true
-            }/*,
-			code : {
-				required : true,
-				remote : {
-					url : "{@url:verify/index/check}",
+			aliww:{
+				required:true
+			}/*,
+			code:{
+				required:true,
+				remote:{
+					url:"{@url:verify/index/check}",
 					dataType: "json",
-					type : 'post',
-					data : {
-						code :  function(){
+					type:'post',
+					data:{
+						code: function(){
 							return reg_code.val();
 						}
 					}
 				}
-            }
-            */
+			}
+			*/
 		},
-		highlight	: false,
-		unhighlight	: function(element, errorClass, validClass) {
+		highlight:false,
+		unhighlight:function(element, errorClass, validClass) {
 			var tip_elem = $('#J_reg_tip_'+ element.name);
 			if(element.value){
 				tip_elem.html('<span class="'+ validClass +'" data-text="text"><span>');
 			}
 		},
-		onfocusin	: function(element){
+		onfocusin:function(element){
 			var id = element.name;
 			$('#J_reg_tip_'+ id).html('<span class="reg_tips" data-text="text">'+ focus_tips[id] +'</span>');
 			$(element).parents('dl').addClass('current');
@@ -307,7 +308,7 @@ Wind.use('jquery', 'global', 'validate', 'emailAutoMatch', function(){
 					if(e.keyCode !== 9) {
 
 						$.post('{@url:u/register/checkpwdStrong}', {
-							pwd : reg_password.val()
+							pwd:reg_password.val()
 						}, function(data){
 							//已失焦，则显示强度
 							if(reg_tip_password.data('blur')) {
@@ -327,7 +328,7 @@ Wind.use('jquery', 'global', 'validate', 'emailAutoMatch', function(){
 				});
 			}
 		},
-		onfocusout	:  function(element){
+		onfocusout:function(element){
 			var _this = this;
 			$(element).parents('dl').removeClass('current');
 			
@@ -352,45 +353,45 @@ Wind.use('jquery', 'global', 'validate', 'emailAutoMatch', function(){
 			
 		},
 		messages: {
-			invitecode : {
-				required : '邀请码不能为空'
+			invitecode:{
+				required:'邀请码不能为空'
 			},
-			username : {
-				required	: '用户名不能为空',
-				remote : '用户名已存在' //ajax验证默认提示
+			username:{
+				required:'用户名不能为空',
+				remote:'用户名已存在' //ajax验证默认提示
 			},
-			password : {
-				required : '密码不能为空',
-				remote : '密码不合要求' //ajax验证默认提示
+			password:{
+				required:'密码不能为空',
+				remote:'密码不合要求' //ajax验证默认提示
 			},
-			repassword : {
-				required : '确认密码不能为空',
-				equalTo : '两次输入的密码不一致。请重新输入'
+			repassword:{
+				required:'确认密码不能为空',
+				equalTo:'两次输入的密码不一致。请重新输入'
 			},
-			email : {
-				required : '邮箱不能为空',
-				email : '请输入正确的电子邮箱地址',
-				remote : '该电子邮箱已被注册，请更换别邮箱' //ajax验证默认提示
+			email:{
+				required:'邮箱不能为空',
+				email:'请输入正确的电子邮箱地址',
+				remote:'该电子邮箱已被注册，请更换别邮箱' //ajax验证默认提示
 			},
-			regreason : {
-				required	: '注册原因不能为空',
-				maxlength	: '注册原因描述内容过长，不能超过500字'
+			regreason:{
+				required:'注册原因不能为空',
+				maxlength:'注册原因描述内容过长，不能超过500字'
 			},
-			mobileCode : {
-				required	: '手机验证码不能为空'
+			mobileCode:{
+				required:'手机验证码不能为空'
 			},
-			qq : {
-				required	: 'QQ不能为空'
+			qq:{
+				required:'QQ不能为空'
 			},
-			msn : {
-				required	: 'MSN不能为空'
+			msn:{
+				required:'MSN不能为空'
 			},
-			aliww : {
-				required	: '阿里旺旺不能为空'
+			aliww:{
+				required:'阿里旺旺不能为空'
 			},
-			code : {
-				required	: '验证码不能为空',
-				remote : '验证码不正确或已过期' //ajax验证默认提示
+			code:{
+				required:'验证码不能为空',
+				remote:'验证码不正确或已过期' //ajax验证默认提示
 			}
 		}
 	});

@@ -490,7 +490,7 @@ TPL;
 	 * @param array $error array('',array())
 	 */
 	protected function showError($error = '', $lang = true, $referer = '', $refresh = false) {
-// 		$referer && $referer = WindUrlHelper::createUrl($referer);
+		//$referer && $referer = WindUrlHelper::createUrl($referer);
 		$this->addMessage('up87to90.php?step=init&action=end&seprator=1&token=' . $this->getInput('token', 'get'), 'referer');
 		$this->addMessage($refresh, 'refresh');
 		if ($lang) {

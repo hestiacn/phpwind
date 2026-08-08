@@ -95,17 +95,17 @@ $.extend($.fn, {
 	},
 	// http://docs.jquery.com/Plugins/Validation/valid
 	valid: function() {
-        if ( $(this[0]).is('form')) {
-            return this.validate().form();
-        } else {
-            var valid = true;
-            var validator = $(this[0].form).validate();
-            this.each(function() {
+		if ( $(this[0]).is('form')) {
+			return this.validate().form();
+		} else {
+			var valid = true;
+			var validator = $(this[0].form).validate();
+			this.each(function() {
 				valid &= validator.element(this);
-            });
-            return valid;
-        }
-    },
+			});
+			return valid;
+		}
+	},
 	// attributes: space seperated list of attributes to retrieve and remove
 	removeAttrs: function(attributes) {
 		var result = {},
@@ -671,7 +671,7 @@ $.extend($.validator, {
 
 		errorsFor: function(element) {
 			var name = this.idOrName(element);
-    		return this.errors().filter(function() {
+			return this.errors().filter(function() {
 				return $(this).attr('for') == name;
 			});
 		},
@@ -1191,56 +1191,56 @@ $.format = $.validator.format;
 
 //自定义validate扩展
 jQuery.extend(jQuery.validator.messages, {
-        required: "必选字段",
-  remote: "请修正该字段",
-  email: "请输入正确格式的电子邮件",
-  url: "请输入合法的网址",
-  date: "请输入合法的日期",
-  dateISO: "请输入合法的日期 (ISO).",
-  number: "请输入合法的数字",
-  digits: "只能输入整数",
-  creditcard: "请输入合法的信用卡号",
-  equalTo: "请再次输入相同的值",
-  accept: "请输入拥有合法后缀名的字符串",
-  maxlength: jQuery.validator.format("请输入一个长度最多是 {0} 的字符串"),
-  minlength: jQuery.validator.format("请输入一个长度最少是 {0} 的字符串"),
-  rangelength: jQuery.validator.format("请输入一个长度介于 {0} 和 {1} 之间的字符串"),
-  range: jQuery.validator.format("请输入一个介于 {0} 和 {1} 之间的值"),
-  max: jQuery.validator.format("请输入一个最大为 {0} 的值"),
-  min: jQuery.validator.format("请输入一个最小为 {0} 的值")
+	required: "必选字段",
+	remote: "请修正该字段",
+	email: "请输入正确格式的电子邮件",
+	url: "请输入合法的网址",
+	date: "请输入合法的日期",
+	dateISO: "请输入合法的日期 (ISO).",
+	number: "请输入合法的数字",
+	digits: "只能输入整数",
+	creditcard: "请输入合法的信用卡号",
+	equalTo: "请再次输入相同的值",
+	accept: "请输入拥有合法后缀名的字符串",
+	maxlength: jQuery.validator.format("请输入一个长度最多是 {0} 的字符串"),
+	minlength: jQuery.validator.format("请输入一个长度最少是 {0} 的字符串"),
+	rangelength: jQuery.validator.format("请输入一个长度介于 {0} 和 {1} 之间的字符串"),
+	range: jQuery.validator.format("请输入一个介于 {0} 和 {1} 之间的值"),
+	max: jQuery.validator.format("请输入一个最大为 {0} 的值"),
+	min: jQuery.validator.format("请输入一个最小为 {0} 的值")
 });
 
 jQuery.validator.addMethod("regularExpression", function(value, element, param) {
-     if (element) {  	         
-	    	var reg=new RegExp(param);
-	    	return reg.test(value);
-    }
-    else {
-        return false;
-    }
+	 if (element) {  	         
+			var reg=new RegExp(param);
+			return reg.test(value);
+	}
+	else {
+		return false;
+	}
 }, "");
 
 jQuery.validator.addMethod("byteRangeLength", function(value, element, param) {
 var length = value.length;
-    for (var i = 0; i < value.length; i++) {
-        if (value.charCodeAt(i) > 127) {
-            length++;
-        }
-    }
-    return this.optional(element) || (length >= param[0] && length <= param[1]);
+	for (var i = 0; i < value.length; i++) {
+		if (value.charCodeAt(i) > 127) {
+			length++;
+		}
+	}
+	return this.optional(element) || (length >= param[0] && length <= param[1]);
 }, "请确保输入的值在个字节之间(一个中文字算2个字节)");
 
 jQuery.validator.addMethod("isMobile", function(value, element) {
-    var length = value.length;
-    return this.optional(element) || (length == 11 && /^(13[0-9]|15[0-9]|18[0-9])\d{8}$/.test(value));
+	var length = value.length;
+	return this.optional(element) || (length == 11 && /^(13[0-9]|15[0-9]|18[0-9])\d{8}$/.test(value));
 }, "请正确填写您的手机号码");     
 
 jQuery.validator.addMethod("telphone", function(value, element) {
-    var length = value.length;
-    return this.optional(element) || ( /^[\d|-]+$/.test(value));
+	var length = value.length;
+	return this.optional(element) || ( /^[\d|-]+$/.test(value));
 }, '格式错误，仅支持数字和符号“-”');
 
 jQuery.validator.addMethod("zipcode", function(value, element) {
-    var length = value.length;
-    return this.optional(element) || ( /^[0-9]{6}$/.test(value));
+	var length = value.length;
+	return this.optional(element) || ( /^[0-9]{6}$/.test(value));
 }, '格式错误，仅支持6位数字');
